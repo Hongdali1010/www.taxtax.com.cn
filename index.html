@@ -156,7 +156,7 @@
       <div class="flex items-center gap-2">
         <button type="button" id="sync-status-btn" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-600 ds-caption font-medium transition-colors" title="查看每24小时自动同步机制">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span id="header-sync-label">每24h自动同步</span>
+          <span id="header-sync-label">全站直连发布</span>
         </button>
 
         <button type="button" id="saved-filter-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 ds-caption font-medium transition-colors">
@@ -347,16 +347,63 @@
       </div>
 
       <!-- Tabs inside Console -->
-      <div class="px-5 pt-3 border-b border-slate-100 flex items-center gap-4 text-sm">
-        <button type="button" data-console-tab="import" class="console-tab-btn pb-2.5 font-semibold border-b-2 border-slate-900 text-slate-900">批量导入与自动归类</button>
-        <button type="button" data-console-tab="sync24h" class="console-tab-btn pb-2.5 font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">24小时自动同步方案</button>
-        <button type="button" data-console-tab="design" class="console-tab-btn pb-2.5 font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">Design System 规范</button>
+      <div class="px-5 pt-3 border-b border-slate-100 flex items-center gap-4 text-sm overflow-x-auto no-scrollbar">
+        <button type="button" data-console-tab="publish" class="console-tab-btn shrink-0 pb-2.5 font-semibold border-b-2 border-slate-900 text-slate-900">全站发布配置 (GitHub)</button>
+        <button type="button" data-console-tab="import" class="console-tab-btn shrink-0 pb-2.5 font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">批量导入与自动归类</button>
+        <button type="button" data-console-tab="sync24h" class="console-tab-btn shrink-0 pb-2.5 font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">24小时自动同步方案</button>
+        <button type="button" data-console-tab="design" class="console-tab-btn shrink-0 pb-2.5 font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">Design System 规范</button>
       </div>
 
       <!-- Console Body -->
       <div class="p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Tab 0: Direct GitHub Publish -->
+        <div id="console-tab-publish" class="space-y-4">
+          <div class="p-4 rounded-xl bg-teal-50 border border-teal-200/80 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-teal-900 flex items-center gap-1.5">
+                <i data-lucide="cloud-upload" class="w-4 h-4 text-teal-700"></i>
+                网页内一键发布到 GitHub 全站
+              </span>
+              <span id="gh-conn-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-600">未配置令牌</span>
+            </div>
+            <p class="ds-caption text-teal-800 leading-relaxed">
+              填入一次仅限当前仓库写入权限的 GitHub Token（仅保存在你当前浏览器本地，访客不可见）。配置后，你在网站里绑定单篇链接、导入新帖或改分类都会<strong>自动写回 GitHub 并全网生效</strong>，无需再碰 Gist 或 JSON 文件。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block ds-caption font-semibold text-slate-700 mb-1" for="gh-repo">GitHub 仓库（用户名/仓库名）</label>
+              <input id="gh-repo" type="text" value="Hongdali1010/www.taxtax.com.cn" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 outline-none" />
+            </div>
+            <div>
+              <label class="block ds-caption font-semibold text-slate-700 mb-1" for="gh-branch">分支名</label>
+              <input id="gh-branch" type="text" value="main" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block ds-caption font-semibold text-slate-700 mb-1" for="gh-token">GitHub Personal Access Token（仅需当前仓库 Contents: Read and write 权限）</label>
+              <input id="gh-token" type="password" placeholder="粘贴 github_pat_... 或 ghp_..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-600 outline-none" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="save-gh-cfg-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white ds-caption font-semibold transition-colors">
+                <i data-lucide="key-round" class="w-3.5 h-3.5 text-teal-400"></i>
+                保存并测试连接
+              </button>
+              <button type="button" id="manual-publish-gh-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white ds-caption font-semibold transition-colors">
+                <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
+                立即同步当前全部笔记到全站
+              </button>
+            </div>
+            <button type="button" id="clear-gh-cfg-btn" class="ds-caption text-slate-400 hover:text-rose-600 underline underline-offset-2">清除本地令牌</button>
+          </div>
+          <p id="gh-status-msg" class="ds-caption text-slate-500"></p>
+        </div>
+
         <!-- Tab 1: Bulk Import -->
-        <div id="console-tab-import" class="space-y-4">
+        <div id="console-tab-import" class="hidden space-y-4">
           <div class="flex items-center justify-between">
             <label class="ds-caption font-semibold text-slate-700" for="bulk-input">粘贴小红书单篇分享文案（多条用空行或 --- 分隔）</label>
             <button type="button" id="fill-sample-btn" class="ds-caption font-medium text-teal-700 hover:underline">填入测试示例</button>
@@ -482,6 +529,7 @@
     // ==================== DESIGNED TAXONOMY & INITIAL VERIFIED NOTES ====================
     const STORAGE_KEY_NOTES = 'shuigehaojue_ds_notes_v3';
     const STORAGE_KEY_SAVED = 'shuigehaojue_ds_saved_v3';
+    const STORAGE_KEY_GH = 'shuigehaojue_gh_cfg_v1';
 
     const TAXONOMY = [
       {
@@ -710,24 +758,31 @@
       sortBy: 'likes',
       editMode: false,
       bindingId: null,
-      consoleTab: 'import',
-      parsedPreview: []
+      consoleTab: 'publish',
+      parsedPreview: [],
+      ghConfig: { repo: 'Hongdali1010/www.taxtax.com.cn', branch: 'main', token: '' }
     };
 
     async function loadState() {
       try {
-        const res = await fetch('./notes.json', { cache: 'no-store' });
+        const g = localStorage.getItem(STORAGE_KEY_GH);
+        if (g) state.ghConfig = { ...state.ghConfig, ...JSON.parse(g) };
+        const s = localStorage.getItem(STORAGE_KEY_SAVED);
+        state.savedIds = s ? JSON.parse(s) : [];
+      } catch (e) {
+        state.savedIds = [];
+      }
+      try {
+        const res = await fetch(`./notes.json?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
           const remoteNotes = Array.isArray(data) ? data : (data.notes || []);
           if (data.lastSyncedAt) {
             const el = document.getElementById('footer-sync-meta');
-            if (el) el.textContent = `最近同步：${data.lastSyncedAt}（每 24 小时自动检查更新）`;
+            if (el) el.textContent = `最近更新：${data.lastSyncedAt}（支持网页直连 GitHub 一键发布）`;
           }
           if (remoteNotes.length > 0) {
             state.notes = remoteNotes;
-            const s = localStorage.getItem(STORAGE_KEY_SAVED);
-            state.savedIds = s ? JSON.parse(s) : [];
             return;
           }
         }
@@ -735,11 +790,71 @@
       try {
         const n = localStorage.getItem(STORAGE_KEY_NOTES);
         state.notes = n ? JSON.parse(n) : [...INITIAL_NOTES];
-        const s = localStorage.getItem(STORAGE_KEY_SAVED);
-        state.savedIds = s ? JSON.parse(s) : [];
       } catch (e) {
         state.notes = [...INITIAL_NOTES];
-        state.savedIds = [];
+      }
+    }
+
+    function saveGhConfig() {
+      try { localStorage.setItem(STORAGE_KEY_GH, JSON.stringify(state.ghConfig)); } catch (e) {}
+    }
+
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function refreshGhUi() {
+      const configured = !!(state.ghConfig.token && state.ghConfig.repo);
+      const badge = document.getElementById('gh-conn-badge');
+      const headerLabel = document.getElementById('header-sync-label');
+      if (badge) {
+        badge.textContent = configured ? '已配置全站直发' : '未配置令牌';
+        badge.className = configured
+          ? 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800'
+          : 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-600';
+      }
+      if (headerLabel) {
+        headerLabel.textContent = configured ? '已连 GitHub 直发' : '配置全站发布';
+      }
+    }
+
+    async function publishNotesToGitHub(commitMsg) {
+      const { repo, branch, token } = state.ghConfig;
+      if (!token || !repo) {
+        return { ok: false, skipped: true };
+      }
+      const apiUrl = `https://api.github.com/repos/${repo.trim()}/contents/notes.json`;
+      const headers = {
+        'Authorization': `Bearer ${token.trim()}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      try {
+        let sha = undefined;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch || 'main')}`, { headers });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+        const nowStr = new Date().toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-').slice(0, 16);
+        const payloadObj = { lastSyncedAt: nowStr, notes: state.notes };
+        const body = {
+          message: commitMsg || `chore: 通过网页更新小红书笔记 (${nowStr})`,
+          content: utf8ToBase64(JSON.stringify(payloadObj, null, 2)),
+          branch: branch || 'main'
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          return { ok: false, error: err.message || `HTTP ${putRes.status}` };
+        }
+        const foot = document.getElementById('footer-sync-meta');
+        if (foot) foot.textContent = `最近发布：${nowStr}（已直连同步至 GitHub 全站）`;
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, error: err.message || '网络请求失败' };
       }
     }
 
@@ -1021,7 +1136,7 @@
 
     function switchConsoleTab(tab) {
       state.consoleTab = tab;
-      ['import', 'sync24h', 'design'].forEach(t => {
+      ['publish', 'import', 'sync24h', 'design'].forEach(t => {
         document.getElementById(`console-tab-${t}`).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.console-tab-btn').forEach(btn => {
@@ -1036,7 +1151,11 @@
       state.parsedPreview = [];
       document.getElementById('parse-preview-list').innerHTML = '';
       document.getElementById('confirm-import-btn').disabled = true;
-      switchConsoleTab(initialTab || 'import');
+      document.getElementById('gh-repo').value = state.ghConfig.repo || 'Hongdali1010/www.taxtax.com.cn';
+      document.getElementById('gh-branch').value = state.ghConfig.branch || 'main';
+      document.getElementById('gh-token').value = state.ghConfig.token || '';
+      refreshGhUi();
+      switchConsoleTab(initialTab || (state.ghConfig.token ? 'import' : 'publish'));
       document.getElementById('console-modal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
     }
@@ -1134,7 +1253,7 @@
 
       // Console openers
       document.getElementById('open-console-btn').addEventListener('click', () => openConsole('import'));
-      document.getElementById('sync-status-btn').addEventListener('click', () => openConsole('sync24h'));
+      document.getElementById('sync-status-btn').addEventListener('click', () => openConsole('publish'));
       document.getElementById('empty-import-btn').addEventListener('click', () => openConsole('import'));
 
       // Console close & tabs
@@ -1181,7 +1300,11 @@
         document.getElementById('bulk-input').value = '';
         closeConsole();
         renderAll();
-        showToast(`收录完成：新增 ${added} 篇，更新 ${updated} 篇`);
+        publishNotesToGitHub(`feat: 批量收录小红书笔记 (+${added} / ~${updated})`).then(res => {
+          if (res.ok) showToast(`已收录并发布全站（新增 ${added}，更新 ${updated}）`);
+          else if (res.skipped) showToast(`已暂存本地（新增 ${added}，更新 ${updated}），配置 Token 后可发布全站`);
+          else showToast(`本地已收录，GitHub 发布失败：${res.error}`);
+        });
       });
 
       document.getElementById('reset-demo-btn').addEventListener('click', () => {
@@ -1190,6 +1313,56 @@
         closeConsole();
         renderAll();
         showToast('已恢复初始 8 篇记录');
+      });
+
+      document.getElementById('save-gh-cfg-btn').addEventListener('click', async () => {
+        const repo = document.getElementById('gh-repo').value.trim();
+        const branch = document.getElementById('gh-branch').value.trim() || 'main';
+        const token = document.getElementById('gh-token').value.trim();
+        const statusEl = document.getElementById('gh-status-msg');
+        if (!repo || !token) {
+          statusEl.textContent = '请填写仓库名和 GitHub Token';
+          return;
+        }
+        statusEl.textContent = '正在测试连接 GitHub 仓库...';
+        try {
+          const res = await fetch(`https://api.github.com/repos/${repo}`, {
+            headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+          });
+          if (!res.ok) throw new Error(`权限校验失败 (HTTP ${res.status})`);
+          state.ghConfig = { repo, branch, token };
+          saveGhConfig();
+          refreshGhUi();
+          statusEl.textContent = '连接成功！令牌已保存在当前浏览器本地，后续绑定链接或新增笔记将自动同步全站。';
+          showToast('GitHub 直连发布已就绪');
+        } catch (err) {
+          statusEl.textContent = `连接失败：${err.message}，请检查 Token 权限与仓库名。`;
+        }
+      });
+
+      document.getElementById('manual-publish-gh-btn').addEventListener('click', async () => {
+        const statusEl = document.getElementById('gh-status-msg');
+        if (!state.ghConfig.token) {
+          statusEl.textContent = '请先填入 GitHub Token 并点击「保存并测试连接」';
+          return;
+        }
+        statusEl.textContent = '正在推送最新 notes.json 到 GitHub...';
+        const res = await publishNotesToGitHub('chore: 手动全量同步小红书笔记');
+        if (res.ok) {
+          statusEl.textContent = '发布成功！GitHub Pages 约 1 分钟内自动刷新全站。';
+          showToast('已成功发布到 GitHub 全站');
+        } else {
+          statusEl.textContent = `发布失败：${res.error}`;
+        }
+      });
+
+      document.getElementById('clear-gh-cfg-btn').addEventListener('click', () => {
+        state.ghConfig.token = '';
+        saveGhConfig();
+        document.getElementById('gh-token').value = '';
+        document.getElementById('gh-status-msg').textContent = '已清除本地保存的 Token。';
+        refreshGhUi();
+        showToast('已清除本地令牌');
       });
 
       // Export & Import JSON
@@ -1249,7 +1422,11 @@
         saveNotes();
         closeBindModal();
         renderAll();
-        showToast('已绑定原帖链接，现在点击红色按钮即可直达');
+        publishNotesToGitHub(`feat: 绑定原帖链接 - ${note.title}`).then(res => {
+          if (res.ok) showToast('已绑定并同步发布到全站（约 1 分钟全网生效）');
+          else if (res.skipped) showToast('已绑定本地预览；在「内容管理」填 Token 可一键发布全站');
+          else showToast(`本地已保存，GitHub 发布失败：${res.error}`);
+        });
       });
 
       // Delegated clicks
@@ -1293,7 +1470,11 @@
           state.notes = state.notes.filter(n => n.id !== id);
           saveNotes();
           renderAll();
-          showToast('已删除笔记');
+          publishNotesToGitHub('chore: 移除笔记').then(res => {
+            if (res.ok) showToast('已删除并同步更新全站');
+            else if (res.skipped) showToast('已从本地移除');
+            else showToast(`本地已移除，同步失败：${res.error}`);
+          });
           return;
         }
         const copyBtn = e.target.closest('.copy-url-btn');
@@ -1307,6 +1488,7 @@
     document.addEventListener('DOMContentLoaded', async () => {
       await loadState();
       initEvents();
+      refreshGhUi();
       renderAll();
     });
   </script>
