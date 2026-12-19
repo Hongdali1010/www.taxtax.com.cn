@@ -3,57 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>税务政策导览与快速检索中心 · 小红书笔记结构化知识库</title>
-  <!-- 引入 Inter 与 Noto Sans SC 字体，提升中英混排与商务知识库可读性 -->
+  <title>税个好觉🥕 · 注册税务师财税知识库</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <!-- 加载 Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              600: '#1d4ed8',
-              700: '#1e40af',
-              800: '#1e3a8a',
-              900: '#172554',
-            },
-            slatex: {
-              850: '#172033',
-            },
-          },
-          boxShadow: {
-            card: '0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04)',
-            cardHover: '0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04)',
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* 平滑展开/折叠动效与高亮样式 */
-    mark.search-highlight {
-      background-color: #fef08a;
-      color: #854d0e;
-      padding: 0 2px;
-      border-radius: 3px;
+    /* ==========================================================================
+       DESIGN SYSTEM TOKENS — 税个好觉 (Shuigehaojue Tax Knowledge System)
+       8px Spatial Grid · Accessible Contrast · Calibrated Chinese Typography
+       ========================================================================== */
+    :root {
+      /* 1. Color System */
+      --ds-bg-canvas: #F7F8FA;
+      --ds-bg-surface: #FFFFFF;
+      --ds-bg-subtle: #F1F5F9;
+
+      --ds-text-primary: #0F172A;    /* 15.8:1 on white */
+      --ds-text-secondary: #475569;  /* 7.5:1 on white */
+      --ds-text-muted: #94A3B8;      /* Captions & metadata */
+
+      --ds-border-subtle: #E2E8F0;
+      --ds-border-strong: #CBD5E1;
+
+      /* Brand Accent (Deep Tax Teal) */
+      --ds-brand-50: #F0FDFA;
+      --ds-brand-100: #CCFBF1;
+      --ds-brand-600: #0D9488;
+      --ds-brand-700: #0F766E;
+
+      /* Primary Action CTA (Xiaohongshu Official Red) */
+      --ds-xhs-red: #FF2442;
+      --ds-xhs-red-hover: #E01E3A;
+      --ds-xhs-red-soft: #FFF1F2;
+
+      /* 2. Typography Scale (Chinese + Inter) */
+      --ds-font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      --ds-text-display: 1.75rem;    /* 28px */
+      --ds-lh-display: 1.32;
+      --ds-text-h2: 1.25rem;         /* 20px */
+      --ds-lh-h2: 1.4;
+      --ds-text-title: 1.0625rem;    /* 17px */
+      --ds-lh-title: 1.48;
+      --ds-text-body: 0.875rem;      /* 14px */
+      --ds-lh-body: 1.68;            /* Generous CJK readability */
+      --ds-text-caption: 0.75rem;    /* 12px */
+      --ds-lh-caption: 1.5;
+
+      /* 3. Radii & Elevation */
+      --ds-radius-sm: 8px;
+      --ds-radius-md: 12px;
+      --ds-radius-lg: 16px;
+      --ds-radius-pill: 9999px;
+      --ds-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --ds-shadow-hover: 0 12px 24px -8px rgba(15, 23, 42, 0.08), 0 4px 8px -4px rgba(15, 23, 42, 0.04);
+    }
+
+    body {
+      font-family: var(--ds-font-sans);
+      background-color: var(--ds-bg-canvas);
+      color: var(--ds-text-primary);
+      font-size: var(--ds-text-body);
+      line-height: var(--ds-lh-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ds-display {
+      font-size: var(--ds-text-display);
+      line-height: var(--ds-lh-display);
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .ds-card-title {
+      font-size: var(--ds-text-title);
+      line-height: var(--ds-lh-title);
       font-weight: 600;
+      letter-spacing: -0.01em;
     }
-    .details-panel {
-      transition: max-height 0.28s ease, opacity 0.25s ease;
+    .ds-body {
+      font-size: var(--ds-text-body);
+      line-height: var(--ds-lh-body);
+      color: var(--ds-text-secondary);
     }
-    /* 隐藏横向滚动条但保留可滑动能力（适用于移动端快捷筛选条） */
+    .ds-caption {
+      font-size: var(--ds-text-caption);
+      line-height: var(--ds-lh-caption);
+    }
+
+    .ds-card {
+      background: var(--ds-bg-surface);
+      border: 1px solid var(--ds-border-subtle);
+      border-radius: var(--ds-radius-lg);
+      box-shadow: var(--ds-shadow-card);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .ds-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--ds-shadow-hover);
+      border-color: var(--ds-border-strong);
+    }
+
+    .ds-btn-xhs {
+      background-color: var(--ds-xhs-red);
+      color: #FFFFFF;
+      border-radius: var(--ds-radius-md);
+      transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+    .ds-btn-xhs:hover {
+      background-color: var(--ds-xhs-red-hover);
+      box-shadow: 0 4px 12px rgba(255, 36, 66, 0.25);
+    }
+    .ds-btn-xhs:active {
+      transform: scale(0.98);
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -63,1167 +133,1181 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
-  <!--
-    ==========================================================================
-    【AI Agent / 自动化同步数据对接说明】
-    本页面内置了 `INITIAL_POLICIES` 数组作为开箱即用的示例数据。
-    当你使用 Mac mini 上的 AI Agent（如 Python + Gemini API）自动抓取小红书新笔记并打标签后：
-    1. 推荐将 AI 输出的结构化数组保存为同目录下的 `policies.json`（字段与下方单条对象保持一致）；
-    2. 页面初始化时会尝试通过 `fetch('./policies.json', { cache: 'no-store' })` 自动读取最新 JSON；
-       若离线/直接双击打开本地 index.html 导致 fetch 受限，则自动无缝回退到内置 `INITIAL_POLICIES` 数据。
-    3. 也可以直接用脚本替换下方 `<script id="policies-data" type="application/json">` 内的 JSON 内容。
-    ==========================================================================
-  -->
+<body class="min-h-screen flex flex-col">
 
-  <!-- 顶部导航与全局搜索栏 -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <!-- 顶部品牌行 -->
-      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
-        <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm">
-            <!-- 税盾/知识库 SVG 图标 -->
-            <svg class="h-5 w-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <button type="button" id="brand-reset-btn" class="flex items-center gap-3 text-left focus:outline-none group">
+        <div class="w-9 h-9 rounded-xl bg-teal-50 border border-teal-200/80 flex items-center justify-center text-lg group-hover:scale-105 transition-transform">
+          🥕
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-900 text-base tracking-tight">税个好觉</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[11px] font-medium">注册税务师 · 7年实务</span>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                税务政策导览与快速检索中心
-              </h1>
-              <span class="hidden rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-600/20 sm:inline-block">
-                小红书笔记结构化索引
-              </span>
-            </div>
-            <p class="text-xs text-slate-500">
-              告别小红书刷屏翻找 · 按身份/场景秒定位 · 每条附大白话结论与原笔记直达
-            </p>
-          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">小红书财税干货系统化检索</p>
         </div>
+      </button>
 
-        <!-- 右侧快捷操作 -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onclick="openConsultModal()"
-            class="inline-flex items-center gap-1.5 rounded-xl bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-800 active:scale-[0.99] sm:text-sm"
-          >
-            <svg class="h-4 w-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-            </svg>
-            <span>一对一税务咨询</span>
-          </button>
-        </div>
-      </div>
+      <!-- Right Controls: Sync Pill, Bookmarks, Creator Console -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="sync-status-btn" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-600 ds-caption font-medium transition-colors" title="查看每24小时自动同步机制">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="header-sync-label">每24h自动同步</span>
+        </button>
 
-      <!-- 搜索框与热搜词区域 -->
-      <div class="border-t border-slate-100 py-3">
-        <div class="relative flex items-center">
-          <svg
-            class="pointer-events-none absolute left-3.5 h-5 w-5 text-slate-400"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-          </svg>
-          <input
-            id="searchInput"
-            type="text"
-            autocomplete="off"
-            placeholder="输入大白话关键词搜索：例如 个体户开票、研发加计扣除、跨省报税、灵活用工、汇算清缴..."
-            class="w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2.5 pl-11 pr-20 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-600/10 sm:py-3 sm:text-base"
-          />
-          <button
-            id="clearSearchBtn"
-            type="button"
-            onclick="clearSearch()"
-            class="hidden absolute right-3 rounded-lg px-2 py-1 text-xs font-medium text-slate-500 hover:bg-slate-200/70 hover:text-slate-800"
-          >
-            清空
-          </button>
-        </div>
+        <button type="button" id="saved-filter-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 ds-caption font-medium transition-colors">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5 text-teal-600"></i>
+          <span class="hidden sm:inline">收藏</span>
+          <span id="saved-count-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold">0</span>
+        </button>
 
-        <!-- 快捷热搜词 -->
-        <div class="mt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          <span class="shrink-0 text-xs font-medium text-slate-400">高频热搜：</span>
-          <div id="hotKeywordsContainer" class="flex items-center gap-1.5">
-            <!-- 由 JS 渲染快捷热搜胶囊 -->
-          </div>
-        </div>
+        <button type="button" id="open-console-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white ds-caption font-semibold transition-colors">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-teal-400"></i>
+          <span>内容管理</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- 主体内容区 -->
-  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-    <!-- 顶部引导提示条（小红书导流说明 + AI 同步状态提示） -->
-    <section class="mb-6 rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50/90 via-white to-amber-50/60 p-4 shadow-card sm:p-5">
-      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-        <div class="space-y-1">
-          <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-800">
-            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-            <span id="dataSourceBadge">已加载内置示例库 · 支持对接 policies.json 自动同步</span>
-          </div>
-          <p class="text-sm leading-relaxed text-slate-700">
-            从<strong>小红书</strong>点进来的朋友，建议先点选你的<strong>身份/主体</strong>或<strong>业务场景</strong>缩小范围，每张卡片先看 <strong>3 条大白话结论</strong>，需要看完整配图演示再点「查看小红书原笔记」。
-          </p>
-        </div>
-        <div class="flex shrink-0 flex-wrap items-center gap-2 text-xs text-slate-600">
-          <span class="rounded-lg bg-white px-2.5 py-1.5 font-medium text-slate-700 ring-1 ring-slate-200">
-            10 秒看懂核心结论
-          </span>
-          <span class="rounded-lg bg-white px-2.5 py-1.5 font-medium text-slate-700 ring-1 ring-slate-200">
-            直连小红书原笔记
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 多维度分类筛选面板 -->
-    <section aria-label="多维度分类筛选" class="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-5">
-      <div class="space-y-4">
-        <!-- 维度 1：适用主体 / 身份 -->
-        <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
-          <div class="w-24 shrink-0 pt-1 text-xs font-semibold text-slate-500 sm:text-sm">
-            适用主体
-          </div>
-          <div id="entityFilters" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <!-- 维度 2：业务场景 -->
-        <div class="flex flex-col gap-2 border-t border-slate-100 pt-3.5 sm:flex-row sm:items-start sm:gap-4">
-          <div class="w-24 shrink-0 pt-1 text-xs font-semibold text-slate-500 sm:text-sm">
-            业务场景
-          </div>
-          <div id="sceneFilters" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <!-- 维度 3：时效状态 -->
-        <div class="flex flex-col gap-2 border-t border-slate-100 pt-3.5 sm:flex-row sm:items-center sm:gap-4">
-          <div class="w-24 shrink-0 text-xs font-semibold text-slate-500 sm:text-sm">
-            时效状态
-          </div>
-          <div id="statusFilters" class="flex flex-wrap gap-2"></div>
-        </div>
-      </div>
-
-      <!-- 筛选结果统计与一键重置 -->
-      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4">
-        <div class="flex items-center gap-2 text-sm text-slate-600">
-          <span>当前匹配政策：</span>
-          <strong id="resultCount" class="text-base font-bold text-slate-900">0</strong>
-          <span>条</span>
-          <span id="activeFilterSummary" class="hidden rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600 sm:inline-block"></span>
-        </div>
-
-        <button
-          id="resetFiltersBtn"
-          type="button"
-          onclick="resetAllFilters()"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
-        >
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          <span>一键重置筛选</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- 政策卡片网格区 -->
-    <section aria-label="税务政策列表">
-      <div id="policyGrid" class="grid grid-cols-1 gap-5 md:grid-cols-2"></div>
-
-      <!-- 空状态提示 -->
-      <div
-        id="emptyState"
-        class="hidden rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center shadow-card"
-      >
-        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-        <h3 class="text-base font-semibold text-slate-900">没有找到完全匹配的税务政策</h3>
-        <p class="mx-auto mt-1 max-w-md text-sm text-slate-500">
-          可能是搜索词太具体或筛选条件叠加过多。你可以尝试切换更宽泛的关键词，或直接提交你的具体业务情况由顾问帮你排查。
+  <!-- ==================== HERO SEARCH SECTION ==================== -->
+  <section class="bg-white border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="max-w-2xl mx-auto text-center">
+        <h1 class="ds-display text-slate-900">
+          按税种，快速找到你的小红书财税解答
+        </h1>
+        <p class="mt-2.5 ds-body">
+          收录 <strong class="text-slate-800 font-semibold">@税个好觉🥕</strong> 原创财税笔记，按五大税种与实务场景精准归类，点击红色按钮直达小红书原帖。
         </p>
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onclick="resetAllFilters()"
-            class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-          >
-            重置所有条件
-          </button>
-          <button
-            type="button"
-            onclick="openConsultModal('当前检索未命中，想咨询具体税务问题：')"
-            class="rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
-          >
-            一对一提问咨询
-          </button>
-        </div>
-      </div>
-    </section>
 
-    <!-- 底部转化与免责声明 -->
-    <footer class="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
-      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-        <div class="max-w-2xl space-y-1.5">
-          <h2 class="text-base font-bold text-slate-900">
-            政策口径复杂、拿不准自己属于哪一档？
-          </h2>
-          <p class="text-sm leading-relaxed text-slate-600">
-            公开笔记仅涵盖常见共性场景，实际涉税处理还需结合经营地区、行业口径与最新征管执行细则。支持预约一对一沟通，提前备齐主体类型与业务背景可大幅提高沟通效率。
-          </p>
+        <!-- Search Box -->
+        <div class="mt-6 relative">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="搜索关键词，例如：汇算清缴、进项转出、代扣代缴、租金税目..."
+            class="w-full pl-12 pr-20 py-3.5 rounded-2xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-teal-600 focus:ring-4 focus:ring-teal-600/10 text-sm sm:text-[15px] text-slate-900 placeholder:text-slate-400 outline-none transition-all shadow-2xs"
+          />
+          <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+            <button type="button" id="clear-search-btn" class="hidden p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60" aria-label="清空搜索">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <kbd class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md border border-slate-200 bg-white text-[11px] font-medium text-slate-400">/</kbd>
+          </div>
         </div>
-        <div class="flex shrink-0 flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onclick="openConsultModal()"
-            class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
-          >
-            <span>预约一对一咨询</span>
-            <span aria-hidden="true">→</span>
-          </button>
+
+        <!-- Quick Search Chips -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <span class="ds-caption text-slate-400">快捷检索：</span>
+          <button type="button" data-quick-kw="纳税申报" class="quick-kw-btn px-3 py-1 rounded-full bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-slate-600 ds-caption font-medium transition-colors">纳税申报</button>
+          <button type="button" data-quick-kw="代扣代缴" class="quick-kw-btn px-3 py-1 rounded-full bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-slate-600 ds-caption font-medium transition-colors">代扣代缴</button>
+          <button type="button" data-quick-kw="跨境" class="quick-kw-btn px-3 py-1 rounded-full bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-slate-600 ds-caption font-medium transition-colors">跨境合规</button>
+          <button type="button" data-quick-kw="开票" class="quick-kw-btn px-3 py-1 rounded-full bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-slate-600 ds-caption font-medium transition-colors">开票税目</button>
+          <button type="button" data-quick-kw="进项转出" class="quick-kw-btn px-3 py-1 rounded-full bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-slate-600 ds-caption font-medium transition-colors">进项转出</button>
+          <button type="button" data-quick-kw="汇算清缴" class="quick-kw-btn px-3 py-1 rounded-full bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-slate-600 ds-caption font-medium transition-colors">汇算清缴</button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STICKY TWO-TIER TAX NAVIGATION ==================== -->
+  <div class="sticky top-16 z-30 bg-[#F7F8FA]/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+      <!-- Tier 1: Primary 5 Tax Categories -->
+      <div id="l1-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="一级税种分类"></div>
+
+      <!-- Tier 2: Contextual Subcategories (Shown smoothly when L1 has subcats) -->
+      <div id="l2-bar" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-slate-200/70"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT FEED ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+    <!-- Toolbar: Count, Breadcrumb, Sort, Creator Edit Toggle -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-sm">
+        <h2 id="feed-heading" class="font-bold text-slate-900 text-base sm:text-lg">全部小红书笔记</h2>
+        <span class="px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700 ds-caption font-semibold" id="feed-count">0</span>
+        <button type="button" id="reset-all-btn" class="hidden ml-1 ds-caption font-medium text-teal-700 hover:underline">重置筛选</button>
       </div>
 
-      <div class="mt-5 border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-400">
-        <p>
-          声明：本知识库内容由小红书公开税务科普笔记整理与 AI 结构化辅助归类生成，旨在提供政策导览与检索便利，不构成正式法律或税务执业意见；具体申报与减免请以主管税务机关最新公告及实际核定为准。
-        </p>
+      <div class="flex items-center gap-2.5">
+        <label class="inline-flex items-center gap-1.5 ds-caption text-slate-500 cursor-pointer select-none">
+          <input type="checkbox" id="edit-mode-toggle" class="rounded border-slate-300 text-teal-600 focus:ring-teal-500" />
+          <span>创作者编辑模式</span>
+        </label>
+        <select id="sort-select" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 ds-caption font-medium text-slate-700 focus:border-teal-600 outline-none">
+          <option value="likes">按点赞最多</option>
+          <option value="newest">按最新发布</option>
+        </select>
       </div>
-    </footer>
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 mx-auto flex items-center justify-center text-slate-400 mb-3">
+        <i data-lucide="inbox" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-base font-semibold text-slate-900">当前分类暂未收录对应笔记</h3>
+      <p class="mt-1.5 ds-body max-w-md mx-auto">
+        当小红书账号发布该税种新笔记后，24小时同步任务会自动归类收录；你也可以在「内容管理」中手动粘贴导入。
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-2.5">
+        <button type="button" id="empty-reset-btn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white ds-caption font-semibold">查看全部笔记</button>
+        <button type="button" id="empty-import-btn" class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 ds-caption font-semibold">去导入新笔记</button>
+      </div>
+    </div>
   </main>
 
-  <!-- 移动端/桌面端右下角悬浮咨询按钮 -->
-  <button
-    type="button"
-    onclick="openConsultModal()"
-    aria-label="打开一对一税务咨询"
-    class="fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-full bg-amber-500 px-4 py-3 text-sm font-bold text-slate-950 shadow-lg ring-2 ring-white transition hover:bg-amber-400 active:scale-95"
-  >
-    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
-    </svg>
-    <span class="hidden sm:inline">一对一咨询</span>
-  </button>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200/80 bg-white mt-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 ds-caption text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>🥕 <strong class="text-slate-600">税个好觉</strong> · 注册税务师小红书财税知识库</span>
+        <span class="hidden sm:inline">·</span>
+        <span class="hidden sm:inline">小红书号 95814248810</span>
+      </div>
+      <span id="footer-sync-meta">最近同步：2026-12-19（每 24 小时自动检查更新）</span>
+    </div>
+  </footer>
 
-  <!-- 一对一税务咨询引导弹窗 -->
-  <div
-    id="consultModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="consultModalTitle"
-  >
-    <div class="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-200">
-      <!-- 弹窗头部 -->
-      <div class="flex items-center justify-between border-b border-slate-100 bg-slate-50/80 px-5 py-4">
+  <!-- ==================== MODAL 1: QUICK BIND SINGLE POST LINK ==================== -->
+  <div id="bind-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex items-start justify-between gap-3">
         <div>
-          <h3 id="consultModalTitle" class="text-base font-bold text-slate-900">
-            一对一税务咨询与沟通引导
-          </h3>
-          <p class="text-xs text-slate-500">来自小红书知识库用户 · 建议先整理关键背景再发起沟通</p>
+          <h3 class="font-bold text-slate-900 text-base">绑定该篇小红书原帖链接</h3>
+          <p id="bind-title-preview" class="ds-caption text-slate-500 mt-1"></p>
         </div>
-        <button
-          type="button"
-          onclick="closeConsultModal()"
-          aria-label="关闭咨询弹窗"
-          class="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700"
-        >
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <button type="button" id="close-bind-modal" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="bind-form" class="p-5 space-y-4">
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200/70 ds-caption text-rose-900 leading-relaxed">
+          为确保红色按钮精准跳转到<strong>单篇原帖</strong>（而非账号首页），请粘贴这篇笔记的小红书分享文案或原帖 URL；配置好 24 小时自动同步脚本后将自动写入。
+        </div>
+        <div>
+          <label class="block ds-caption font-semibold text-slate-700 mb-1.5" for="bind-url-input">小红书单篇原帖链接 / 分享文案 *</label>
+          <textarea
+            id="bind-url-input"
+            rows="3"
+            required
+            placeholder="粘贴 https://www.xiaohongshu.com/explore/... 或小红书 App「分享 → 复制链接」的整段文案"
+            class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 outline-none"
+          ></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block ds-caption font-semibold text-slate-700 mb-1" for="bind-l1">一级税种</label>
+            <select id="bind-l1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-teal-600 outline-none"></select>
+          </div>
+          <div>
+            <label class="block ds-caption font-semibold text-slate-700 mb-1" for="bind-l2">二级分类</label>
+            <select id="bind-l2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-teal-600 outline-none"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block ds-caption font-semibold text-slate-700 mb-1" for="bind-summary">内容摘要</label>
+          <textarea id="bind-summary" rows="2" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm focus:border-teal-600 outline-none"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" id="cancel-bind-btn" class="px-4 py-2 rounded-xl border border-slate-200 ds-caption font-semibold text-slate-600 hover:bg-slate-50">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-xl ds-btn-xhs ds-caption font-semibold">保存并启用原帖直达</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: CREATOR CONSOLE & 24H AUTO-SYNC ==================== -->
+  <div id="console-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-slate-900 text-teal-400 flex items-center justify-center">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">内容管理与每 24 小时自动同步中心</h3>
+            <p class="ds-caption text-slate-500">管理小红书单篇原帖、批量自动归类、导出部署数据</p>
+          </div>
+        </div>
+        <button type="button" id="close-console-modal" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <!-- 弹窗主体 -->
-      <div class="max-h-[82vh] overflow-y-auto space-y-4 p-5 text-sm">
-        <!-- 微信号与复制 -->
-        <div class="rounded-xl border border-blue-100 bg-blue-50/70 p-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="text-xs font-medium text-blue-800">顾问微信号（请备注「小红书查税」）</div>
-              <div id="wechatIdText" class="mt-0.5 font-mono text-base font-bold text-slate-900">
-                TaxGuide_Pro2026
-              </div>
-            </div>
-            <button
-              type="button"
-              onclick="copyTextToClipboard(document.getElementById('wechatIdText').innerText.trim(), '微信号已复制')"
-              class="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-800"
-            >
-              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              <span>复制微信号</span>
-            </button>
-          </div>
-          <div class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
-            <span>⏰ <strong>咨询时段：</strong>工作日 09:30 - 21:00，周末 14:00 - 20:00</span>
-            <span>⚡ <strong>响应说明：</strong>按消息顺序逐一回复，紧急申报事项请优先说明截止日期</span>
-          </div>
-        </div>
+      <!-- Tabs inside Console -->
+      <div class="px-5 pt-3 border-b border-slate-100 flex items-center gap-4 text-sm">
+        <button type="button" data-console-tab="import" class="console-tab-btn pb-2.5 font-semibold border-b-2 border-slate-900 text-slate-900">批量导入与自动归类</button>
+        <button type="button" data-console-tab="sync24h" class="console-tab-btn pb-2.5 font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">24小时自动同步方案</button>
+        <button type="button" data-console-tab="design" class="console-tab-btn pb-2.5 font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800">Design System 规范</button>
+      </div>
 
-        <!-- 咨询前准备资料清单 -->
-        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5">
-          <div class="mb-2 flex items-center gap-1.5 text-xs font-bold text-slate-800">
-            <span class="inline-block h-2 w-2 rounded-full bg-amber-500"></span>
-            <span>沟通前建议准备的资料清单（越清楚越省时间）：</span>
+      <!-- Console Body -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Tab 1: Bulk Import -->
+        <div id="console-tab-import" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <label class="ds-caption font-semibold text-slate-700" for="bulk-input">粘贴小红书单篇分享文案（多条用空行或 --- 分隔）</label>
+            <button type="button" id="fill-sample-btn" class="ds-caption font-medium text-teal-700 hover:underline">填入测试示例</button>
           </div>
-          <ul class="space-y-1.5 text-xs leading-relaxed text-slate-600">
-            <li>1. <strong>主体与纳税人身份：</strong>自然人 / 个体工商户 / 小微企业 / 一般纳税人，以及所在省市。</li>
-            <li>2. <strong>核心业务与收入类型：</strong>线上服务/自媒体/设计开发/贸易/灵活用工等，大致开票或收款规模。</li>
-            <li>3. <strong>具体诉求或卡点：</strong>想核对哪项优惠、开票/报销疑虑、跨省/跨税种处理，或历史申报异常提示。</li>
-          </ul>
-        </div>
-
-        <!-- 问题预填与一键复制 -->
-        <div>
-          <label for="consultQuestionInput" class="mb-1.5 block text-xs font-semibold text-slate-700">
-            简单写下你的问题（可一键复制发给顾问）：
-          </label>
           <textarea
-            id="consultQuestionInput"
-            rows="3"
-            placeholder="例如：我是个体工商户，注册在浙江，主要做线上设计服务，想了解季度开票免税口径与成本票收集注意事项..."
-            class="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 sm:text-sm"
+            id="bulk-input"
+            rows="5"
+            placeholder="直接粘贴小红书 App「分享 → 复制链接」内容，例如：&#10;新版增值税申报注意事项❗ https://www.xiaohongshu.com/explore/67a1b2c3...&#10;---&#10;企业所得税资产损失税前扣除要点 https://xhslink.com/a/xxxxxx"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white p-3.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 outline-none"
           ></textarea>
-          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-400">
-              提示：点击下方按钮会将“微信号 + 问题摘要”一起复制到剪贴板。
-            </span>
-            <button
-              type="button"
-              onclick="copyQuestionBundle()"
-              class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
-            >
-              <span>复制微信号与问题摘要</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" id="run-parse-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white ds-caption font-semibold">
+              <i data-lucide="wand-2" class="w-4 h-4 text-teal-400"></i>
+              自动识别原帖链接与税种分类
             </button>
+            <div class="flex items-center gap-2">
+              <button type="button" id="export-json-btn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 ds-caption font-medium">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                导出 notes.json
+              </button>
+              <label class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 ds-caption font-medium cursor-pointer">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                导入 JSON
+                <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
           </div>
+          <div id="parse-preview-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Tab 2: 24h Auto-Sync Architecture -->
+        <div id="console-tab-sync24h" class="hidden space-y-4">
+          <div class="p-4 rounded-xl bg-teal-50 border border-teal-200/70 space-y-1.5">
+            <div class="flex items-center gap-2 text-sm font-bold text-teal-900">
+              <i data-lucide="clock" class="w-4 h-4 text-teal-700"></i>
+              已内置 GitHub Actions 每 24 小时定时同步流水线
+            </div>
+            <p class="ds-caption text-teal-800 leading-relaxed">
+              下载的源码压缩包中已包含 <code class="px-1.5 py-0.5 rounded bg-white/80 font-mono">.github/workflows/sync-xhs-daily.yml</code> 与 <code class="px-1.5 py-0.5 rounded bg-white/80 font-mono">sync_xhs.py</code>。每天北京时间 09:00 自动执行以下 3 步：
+            </p>
+          </div>
+          <ol class="space-y-3 text-sm text-slate-700">
+            <li class="flex gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-white ds-caption font-bold flex items-center justify-center shrink-0">1</span>
+              <div>
+                <div class="font-semibold text-slate-900">拉取 @税个好觉🥕 最新笔记列表与单篇原帖 URL</div>
+                <p class="ds-caption text-slate-600 mt-0.5">通过你在仓库 Secrets 配置的 <code class="bg-slate-200/70 px-1 rounded">XHS_RSS_URL</code>（自建 RSSHub 监听 UID <code class="bg-slate-200/70 px-1 rounded">69b9663c000000003301e646</code>）或飞书/Notion 表格 JSON 源拉取新增笔记。</p>
+              </div>
+            </li>
+            <li class="flex gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-white ds-caption font-bold flex items-center justify-center shrink-0">2</span>
+              <div>
+                <div class="font-semibold text-slate-900">自动归类至五大税种与二级目录</div>
+                <p class="ds-caption text-slate-600 mt-0.5">优先调用可选大模型 API（DeepSeek / OpenAI 兼容接口）生成简明摘要并精准映射至一级/二级分类；未配置 API 时自动回退内置财税关键词引擎。</p>
+              </div>
+            </li>
+            <li class="flex gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-white ds-caption font-bold flex items-center justify-center shrink-0">3</span>
+              <div>
+                <div class="font-semibold text-slate-900">自动更新 <code class="bg-slate-200/70 px-1 rounded">notes.json</code> 并发布上线</div>
+                <p class="ds-caption text-slate-600 mt-0.5">有新帖子时自动提交仓库并触发静态站重新部署，用户访问网站即可看到最新整理内容与红色原帖直达按钮。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Tab 3: Design System Overview -->
+        <div id="console-tab-design" class="hidden space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="h-9 rounded-lg bg-[#0F766E]"></div>
+              <div class="ds-caption font-semibold text-slate-900">Brand Teal</div>
+              <div class="text-[11px] text-slate-500 font-mono">#0F766E</div>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="h-9 rounded-lg bg-[#FF2442]"></div>
+              <div class="ds-caption font-semibold text-slate-900">XHS Action Red</div>
+              <div class="text-[11px] text-slate-500 font-mono">#FF2442</div>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="h-9 rounded-lg bg-[#0F172A]"></div>
+              <div class="ds-caption font-semibold text-slate-900">Ink Primary</div>
+              <div class="text-[11px] text-slate-500 font-mono">#0F172A</div>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="h-9 rounded-lg bg-[#F7F8FA] border border-slate-200"></div>
+              <div class="ds-caption font-semibold text-slate-900">Neutral Canvas</div>
+              <div class="text-[11px] text-slate-500 font-mono">#F7F8FA</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 space-y-2.5 text-sm">
+            <div class="font-semibold text-slate-900">字体阶梯与中文行高规范（8px 栅格）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 ds-caption text-slate-600">
+              <div>• 主标题 Display：28px / 行高 1.32 / 字重 700</div>
+              <div>• 卡片标题 Title：17px / 行高 1.48 / 字重 600</div>
+              <div>• 正文摘要 Body：14px / 行高 1.68 / 字重 400</div>
+              <div>• 辅助标签 Caption：12px / 行高 1.50 / 字重 500</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+        <button type="button" id="reset-demo-btn" class="ds-caption text-slate-500 hover:text-rose-600 underline underline-offset-2">恢复初始 8 篇记录</button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="close-console-footer" class="px-4 py-2 rounded-xl border border-slate-200 bg-white ds-caption font-semibold text-slate-600 hover:bg-slate-50">关闭</button>
+          <button type="button" id="confirm-import-btn" disabled class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-40 disabled:cursor-not-allowed text-white ds-caption font-semibold transition-colors">
+            确认收录入库
+          </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 轻提示 Toast（替代原生 alert） -->
-  <div
-    id="toastBanner"
-    class="pointer-events-none fixed top-20 left-1/2 z-[60] -translate-x-1/2 translate-y-2 opacity-0 transition-all duration-200"
-  >
-    <div class="flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-medium text-white shadow-xl ring-1 ring-white/15 sm:text-sm">
-      <svg class="h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-      </svg>
-      <span id="toastMessage">已复制到剪贴板</span>
-    </div>
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-200 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg ds-caption font-medium flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400"></i>
+    <span id="toast-msg">操作成功</span>
   </div>
 
   <script>
-    /**
-     * 内置示例税务政策数据（8 条贴合实务的常见场景）
-     * 字段设计便于 AI Agent 自动抓取小红书笔记后按相同结构导出 JSON。
-     */
-    const INITIAL_POLICIES = [
+    // ==================== DESIGNED TAXONOMY & INITIAL VERIFIED NOTES ====================
+    const STORAGE_KEY_NOTES = 'shuigehaojue_ds_notes_v3';
+    const STORAGE_KEY_SAVED = 'shuigehaojue_ds_saved_v3';
+
+    const TAXONOMY = [
       {
-        id: "pol-001",
-        title: "个体工商户与小规模纳税人季度开票优惠速查",
-        status: "现行有效",
-        entities: ["个体工商户", "小微企业"],
-        scenes: ["发票与报销", "优惠减免与补贴"],
-        updatedAt: "2026-11-18",
-        summary3: [
-          "按季申报的小规模纳税人及个体户，销售额未超规定起征点可享受免征增值税政策（注意区分含税/不含税口径）。",
-          "开具专票与普票的税务处理规则不同，开出专票部分需按规定计算缴纳相应税费，切勿盲目混开。",
-          "单季销售额跨越起征点临界值时，需提前核对业务拆分合规性，避免虚构业务或拆分收入。"
-        ],
-        basis: "《财政部 税务总局关于明确增值税小规模纳税人减免增值税等政策的公告》（2023年第19号及延续执行口径）",
-        practicalTips:
-          "实操中建议每季度临近申报期前核对累计开票金额；若当季开票接近临界点，先确认是否属于连续经营或偶发业务，再决定是否开具发票，避免“差几百块多交一截税”。",
-        xhsTitle: "个体户开票怎么才最省税？季报免税红线与开票避坑一次讲清",
-        xhsUrl: "https://www.xiaohongshu.com/explore/67a100010000000001000001"
+        id: '企业所得税',
+        label: '企业所得税',
+        badge: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+        subcategories: ['汇算清缴', '税务合规', '税前扣除', '资产损失', '税务风险', '税务稽查']
       },
       {
-        id: "pol-002",
-        title: "个人综合所得汇算清缴：专项附加扣除填报与避坑",
-        status: "现行有效",
-        entities: ["个人所得税"],
-        scenes: ["汇算清缴", "优惠减免与补贴"],
-        updatedAt: "2026-10-29",
-        summary3: [
-          "子女教育、赡养老人、住房租金/贷款利息、继续教育及大病医疗等专项附加扣除，是降低个税应纳税所得额的核心抓手。",
-          "同一项扣除在多人之间分摊比例需严格符合规则（如赡养老人独生子女与非独生子女口径不同），切勿重复或超额填报。",
-          "跨年度信息发生变化（如租房换房、子女入学、工作变动）应及时在个税 App 更新，防止系统沿用旧信息导致退补税异常。"
-        ],
-        basis: "《个人所得税专项附加扣除暂行办法》及年度个人所得税综合所得汇算清缴办理公告",
-        practicalTips:
-          "注意“住房贷款利息”与“住房租金”在同一纳税年度内不能同时享受；填报前先对比自己名下是否有房贷记录，再决定填哪一项更划算。",
-        xhsTitle: "个税汇算清缴别漏填！7项专项附加扣除填报规则与常见错填雷区",
-        xhsUrl: "https://www.xiaohongshu.com/explore/67a100020000000001000002"
+        id: '个人所得税',
+        label: '个人所得税',
+        badge: 'bg-amber-50 text-amber-800 border-amber-200/80',
+        subcategories: ['汇算清缴', '税务合规', '税务风险', '税务稽查']
       },
       {
-        id: "pol-003",
-        title: "企业研发费用加计扣除：哪些支出能算、留存什么凭证？",
-        status: "现行有效",
-        entities: ["小微企业", "一般纳税人"],
-        scenes: ["优惠减免与补贴", "汇算清缴"],
-        updatedAt: "2026-11-05",
-        summary3: [
-          "符合条件的企业开展研发活动中实际发生的研发费用，在据实扣除基础上可再按规定比例加计扣除，显著降低企业所得税负担。",
-          "并非所有技术投入都算研发，常规产品升级、日常运维、质检测试及与研发无关的行政支出通常不能纳入加计扣除。",
-          "必须建立研发支出辅助账并留存立项决议、研发人员工时记录、委外研发合同等资料，备查资料缺失风险极高。"
-        ],
-        basis: "《财政部 税务总局 科技部关于进一步完善研发费用税前加计扣除政策的公告》（2023年第7号）",
-        practicalTips:
-          "建议从年初立项阶段就把研发项目编号与人员工时、物料领用单挂钩，不要等到次年汇算清缴前突击补材料，税务核查时最看重过程留痕。",
-        xhsTitle: "研发加计扣除怎么算？老板和财务必看的“可扣除清单”与备查资料",
-        xhsUrl: "https://www.xiaohongshu.com/explore/67a100030000000001000003"
+        id: '增值税',
+        label: '增值税',
+        badge: 'bg-teal-50 text-teal-800 border-teal-200/80',
+        subcategories: ['纳税申报', '进项转出']
       },
       {
-        id: "pol-004",
-        title: "跨省经营与异地提供建筑/服务：预缴税款与跨省报税要点",
-        status: "重点关注/待核对",
-        entities: ["一般纳税人", "小微企业", "个体工商户"],
-        scenes: ["发票与报销", "汇算清缴"],
-        updatedAt: "2026-12-02",
-        summary3: [
-          "在机构所在地之外跨省开展特定业务或提供应税服务时，可能涉及在劳务/项目发生地预缴增值税，并在机构所在地申报汇总。",
-          "跨地区涉税事项报告表需按规定办理，跨省电子税务局联动与各省征管细则存在差异，建议提前核对办理路径。",
-          "预缴税款凭证需妥善保留并在后续申报表中正确抵减，避免出现“异地交了钱、本地没抵扣”的多缴情况。"
-        ],
-        basis: "《跨省经营涉税事项办理指引》及增值税跨地区预缴相关征管规定",
-        practicalTips:
-          "跨省业务涉及跨区域调拨设备、派驻人员或异地开票时，先确认是否需要办理跨区域涉税事项报备；若各地口径不一致，建议以主管税局及当地 12366 确认结果为准。",
-        xhsTitle: "跨省报税总踩坑？异地预缴、跨区报备与抵扣流程一文理清",
-        xhsUrl: "https://www.xiaohongshu.com/explore/67a100040000000001000004"
+        id: '房产税',
+        label: '房产税',
+        badge: 'bg-sky-50 text-sky-800 border-sky-200/80',
+        subcategories: []
       },
       {
-        id: "pol-005",
-        title: "灵活用工与平台合作：个人代开发票、劳务报酬与合规边界",
-        status: "重点关注/待核对",
-        entities: ["自由职业/跨境", "个人所得税", "小微企业"],
-        scenes: ["稽查与避坑", "发票与报销"],
-        updatedAt: "2026-11-26",
-        summary3: [
-          "自由职业者与企业合作时，需区分真实独立劳务/经营关系与实质劳动关系，切勿把固定坐班员工包装成“灵活用工”避税。",
-          "个人劳务报酬预扣预缴适用超额累进税率（存在 20%～40% 预扣档次），年度汇算时可与综合所得合并计算多退少补。",
-          "企业通过第三方平台结算费用，需核查业务真实性、资金流与合同/交付成果匹配度，防范虚开发票与核定风险。"
-        ],
-        basis: "《中华人民共和国个人所得税法》及税务总局关于加强灵活用工平台与涉税合规监管相关规定",
-        practicalTips:
-          "对自由职业者而言，单笔或单月劳务收入较高时预扣税额可能偏高，记得次年 3～6 月综合所得汇算清缴时核算整体税负；对企业而言，留存交付成果与对账单至关重要。",
-        xhsTitle: "灵活用工真的能随便降税吗？个人劳务税率与企业合规红线拆解",
-        xhsUrl: "https://www.xiaohongshu.com/explore/67a100050000000001000005"
-      },
-      {
-        id: "pol-006",
-        title: "新设公司创业注册第一步：税种核定、实缴期限与首期申报",
-        status: "现行有效",
-        entities: ["小微企业", "个体工商户"],
-        scenes: ["创业注册", "汇算清缴"],
-        updatedAt: "2026-10-15",
-        summary3: [
-          "营业执照办下来并不代表万事大吉，完成信息确认与税种核定后，即使当期没有收入也需按期进行“零申报”或按规定申报。",
-          "注册资本认缴制调整后，有限责任公司全体股东认缴的出资额需在规定期限内缴足，设立前应审慎评估注册资本规模。",
-          "开业初期建议同步开通对公账户、配置财务软件与电子税务局权限，避免错过首个申报期产生逾期滞纳金或信用记录。"
-        ],
-        basis: "《中华人民共和国公司法》（修订后出资期限规则）及税收征收管理法申报管理规定",
-        practicalTips:
-          "创业初期不要盲目写几千万甚至上亿的注册资本，结合实际资金实力与行业资质要求合理设定，能减少后续实缴压力与股东责任风险。",
-        xhsTitle: "刚注册公司不知道干嘛？新设企业税种核定、出资期限与零申报指南",
-        xhsUrl: "https://www.xiaohongshu.com/explore/67a100060000000001000006"
-      },
-      {
-        id: "pol-007",
-        title: "发票与报销常见雷区：差旅费、餐费、福利费与“异常凭证”",
-        status: "现行有效",
-        entities: ["小微企业", "一般纳税人", "个体工商户"],
-        scenes: ["发票与报销", "稽查与避坑"],
-        updatedAt: "2026-11-12",
-        summary3: [
-          "取得合规发票只是税前扣除的前提之一，业务必须真实发生且与企业生产经营相关，买假发票或凑票报销均存在税务稽查风险。",
-          "业务招待费按发生额的 60% 扣除且不超过当年销售（营业）收入的 5‰；会议费、差旅费需注意区分真实性与招待混用。",
-          "若收到主管税务机关提示的“异常增值税扣税凭证”或风险预警，应及时核查对应业务与供应商状态，按要求处理申报与抵扣。"
-        ],
-        basis: "《中华人民共和国企业所得税法实施条例》及异常增值税扣税凭证处理相关公告",
-        practicalTips:
-          "报销单据最好附上审批流、出差行程/会议纪要或业务说明，发票抬头、税号、金额与商品明细名称要一致，别用办公用品名义报销私人消费。",
-        xhsTitle: "财务最怕的报销雷区！招待费限额、凑票风险与异常发票自查清单",
-        xhsUrl: "https://www.xiaohongshu.com/explore/67a100070000000001000007"
-      },
-      {
-        id: "pol-008",
-        title: "跨境电商与境外收入涉税指引：出口退免税、跨境收款与个税申报",
-        status: "重点关注/待核对",
-        entities: ["自由职业/跨境", "个人所得税", "一般纳税人"],
-        scenes: ["优惠减免与补贴", "稽查与避坑"],
-        updatedAt: "2026-12-08",
-        summary3: [
-          "跨境电商出口货物符合条件的适用免税或出口退税政策，但需规范报关单据、收汇留存及账务核算，确保“货、款、单、票”逻辑一致。",
-          "境内个人取得境外所得（如海外平台分成、远程服务报酬、境外投资收益等）依法属于纳税申报范围，需注意申报期限与抵免规则。",
-          "跨境收款工具与资金回流路径日益规范，建议提前梳理业务模式与合规成本，避免资金滞留或申报口径不一致。"
-        ],
-        basis: "跨境应税行为免税/退税管理办法及个人取得境外所得申报缴纳个人所得税相关规定",
-        practicalTips:
-          "做跨境业务或接海外单子前，先算清“平台扣费 + 汇率损耗 + 税负成本”后的真实净利率，并按规范留存合同、结算单与收款记录。",
-        xhsTitle: "做跨境和接海外单怎么报税？出口退免税逻辑与境外收入申报提醒",
-        xhsUrl: "https://www.xiaohongshu.com/explore/67a100080000000001000008"
+        id: '印花税',
+        label: '印花税',
+        badge: 'bg-purple-50 text-purple-800 border-purple-200/80',
+        subcategories: []
       }
     ];
 
-    // 筛选维度选项配置
-    const ENTITY_OPTIONS = [
-      "全部",
-      "个人所得税",
-      "个体工商户",
-      "小微企业",
-      "一般纳税人",
-      "自由职业/跨境"
+    const INITIAL_NOTES = [
+      {
+        id: 'xhs-real-8',
+        title: '新版开票项目中租金对应税目',
+        level1: '增值税',
+        level2: '纳税申报',
+        summary: '梳理“商品和服务税收分类编码”中租赁与租金业务对应的新版开票税目与征纳互动实务口径。',
+        likes: 41,
+        postUrl: '',
+        tags: ['开票项目', '租金税目', '税收分类编码'],
+        date: '2026-12-18'
+      },
+      {
+        id: 'xhs-real-6',
+        title: '自然人已完税，单位还需要进行扣缴申报吗',
+        level1: '增值税',
+        level2: '纳税申报',
+        summary: '解答“自然人已自行代开发票并缴纳增值税，企业是否还需要办理扣缴申报”的高频实务问题。',
+        likes: 28,
+        postUrl: '',
+        tags: ['自然人代开', '扣缴申报', '增值税'],
+        date: '2026-12-17'
+      },
+      {
+        id: 'xhs-real-5',
+        title: '新版增值税申报注意事项❗',
+        level1: '增值税',
+        level2: '纳税申报',
+        summary: '汇总新版增值税申报表填报过程中的核心注意事项与易错栏次提醒，避免申报差错。',
+        likes: 15,
+        postUrl: '',
+        tags: ['新版申报表', '纳税申报'],
+        date: '2026-12-16'
+      },
+      {
+        id: 'xhs-real-7',
+        title: '企业扣缴自然人增值税后能否代开发票',
+        level1: '增值税',
+        level2: '纳税申报',
+        summary: '拆解企业代扣代缴自然人增值税后的代开发票规则与合规入账凭证取得路径。',
+        likes: 14,
+        postUrl: '',
+        tags: ['代扣代缴', '代开发票'],
+        date: '2026-12-15'
+      },
+      {
+        id: 'xhs-real-4',
+        title: '跨境税收合规培训',
+        level1: '企业所得税',
+        level2: '税务合规',
+        summary: '跨境业务税收合规培训核心议程与企业出海涉税合规框架要点整理。',
+        likes: 9,
+        postUrl: '',
+        tags: ['跨境税收', '税务合规'],
+        date: '2026-12-14'
+      },
+      {
+        id: 'xhs-real-2',
+        title: '跨境电商税收征管新模式',
+        level1: '企业所得税',
+        level2: '税务合规',
+        summary: '解析跨境电商税收征管新模式文件要点与企业财税合规应对建议。',
+        likes: 1,
+        postUrl: '',
+        tags: ['跨境电商', '税收征管'],
+        date: '2026-12-13'
+      },
+      {
+        id: 'xhs-real-1',
+        title: 'AI在税务问题上靠得住吗',
+        level1: '企业所得税',
+        level2: '税务风险',
+        summary: '从7年注册税务师实务视角分析使用 AI 处理复杂税务判断时的准确度与潜在风险边界。',
+        likes: 1,
+        postUrl: '',
+        tags: ['AI税务', '税务风险'],
+        date: '2026-12-12'
+      },
+      {
+        id: 'xhs-real-3',
+        title: '境内单位代扣代缴自然人增值税即问即答',
+        level1: '增值税',
+        level2: '纳税申报',
+        summary: '系统整理境内单位代扣代缴自然人增值税政策口径与高频问答清单。',
+        likes: 0,
+        postUrl: '',
+        tags: ['代扣代缴', '即问即答'],
+        date: '2026-12-11'
+      }
     ];
 
-    const SCENE_OPTIONS = [
-      "全部",
-      "创业注册",
-      "发票与报销",
-      "优惠减免与补贴",
-      "稽查与避坑",
-      "汇算清缴"
-    ];
-
-    const STATUS_OPTIONS = [
-      "全部",
-      "现行有效",
-      "重点关注/待核对"
-    ];
-
-    const HOT_KEYWORDS = [
-      "个体户开票",
-      "研发加计扣除",
-      "跨省报税",
-      "灵活用工",
-      "汇算清缴",
-      "零申报",
-      "报销"
-    ];
-
-    // 全局状态管理
-    const state = {
-      policies: INITIAL_POLICIES,
-      searchQuery: "",
-      selectedEntity: "全部",
-      selectedScene: "全部",
-      selectedStatus: "全部",
-      expandedCardIds: new Set()
+    // ==================== AUTO-CLASSIFICATION RULES ====================
+    const L1_KEYWORDS = {
+      '企业所得税': ['企业所得税', '企税', '税前扣除', '资产损失', '跨境', '小微企业', '研发费用', '利润', '成本票', '加计扣除'],
+      '个人所得税': ['个人所得税', '个税', '工资', '薪金', '年终奖', '劳务报酬', '专项附加扣除', '综合所得'],
+      '增值税': ['增值税', '进项转出', '进项', '销项', '开票', '发票', '专票', '普票', '数电票', '税目', '纳税申报', '代扣代缴自然人增值税', '红冲'],
+      '房产税': ['房产税', '从价计征', '从租计征', '房产原值', '自有房产', '出租房产'],
+      '印花税': ['印花税', '应税凭证', '合同印花税', '借款合同', '买卖合同', '租赁合同', '实收资本']
     };
 
+    const L2_KEYWORDS = {
+      '企业所得税': {
+        '汇算清缴': ['汇算清缴', '年度申报', 'A10', '纳税调整'],
+        '税务合规': ['合规', '跨境', '征管', '新模式', '培训', '政策'],
+        '税前扣除': ['税前扣除', '扣除', '白条', '凭证', '招待费', '广宣费', '福利费'],
+        '资产损失': ['资产损失', '坏账', '报废', '盘亏', '呆账', '留存备查'],
+        '税务风险': ['风险', '预警', '红线', '避坑', '靠得住', '异常'],
+        '税务稽查': ['稽查', '检查', '约谈', '补税', '滞纳金', '罚款', '虚开']
+      },
+      '个人所得税': {
+        '汇算清缴': ['汇算清缴', '年度汇算', '退税', '补税', '专项附加扣除', '年终奖'],
+        '税务合规': ['合规', '申报', '扣缴', '代扣代缴', '筹划'],
+        '税务风险': ['风险', '公转私', '私户', '避坑', '预警'],
+        '税务稽查': ['稽查', '检查', '补税', '滞纳金', '偷税', '罚款']
+      },
+      '增值税': {
+        '进项转出': ['进项转出', '进项税额转出', '不得抵扣', '集体福利', '个人消费', '非正常损失'],
+        '纳税申报': ['纳税申报', '申报', '开票', '税目', '代扣代缴', '代开发票', '免税', '留抵']
+      }
+    };
+
+    function extractPostUrl(raw) {
+      const m = (raw || '').match(/https?:\/\/(?:www\.)?(?:xiaohongshu\.com\/(?:explore|discovery\/item)\/[A-Za-z0-9]+[^\s，。！!）】]*|xhslink\.com\/[A-Za-z0-9/_-]+[^\s，。！!）】]*|rednote\.com\/(?:explore|discovery\/item)\/[A-Za-z0-9]+[^\s，。！!）】]*)/i);
+      return m ? m[0] : '';
+    }
+
+    function autoClassify(rawText) {
+      const text = (rawText || '').trim();
+      const postUrl = extractPostUrl(text);
+      const tags = [];
+      const hashRe = /#([^\s#\[【]+)/g;
+      let hm;
+      while ((hm = hashRe.exec(text)) !== null) {
+        if (hm[1].length <= 14 && !tags.includes(hm[1])) tags.push(hm[1]);
+      }
+
+      const cleaned = text
+        .replace(/https?:\/\/\S+/gi, '')
+        .replace(/\d+\s+\S+发布了一篇小红书笔记，快来看吧！/g, '')
+        .replace(/复制本条信息，打开【小红书】App查看精彩内容！/g, '')
+        .replace(/😆[^😆]+😆/g, '')
+        .replace(/#[^\s#]+/g, '')
+        .trim();
+
+      const lines = cleaned.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      const title = lines[0] ? lines[0].slice(0, 60) : '小红书财税笔记';
+      const summary = lines.length > 1 ? lines.slice(1).join(' ').slice(0, 140) : title;
+
+      let bestL1 = '增值税', maxL1 = 0;
+      for (const [l1, kws] of Object.entries(L1_KEYWORDS)) {
+        let s = 0;
+        for (const kw of kws) {
+          if (text.includes(kw)) {
+            s += kw.length >= 4 ? 2 : 1;
+            if (!tags.includes(kw) && tags.length < 3) tags.push(kw);
+          }
+        }
+        if (s > maxL1) { maxL1 = s; bestL1 = l1; }
+      }
+
+      const taxObj = TAXONOMY.find(t => t.id === bestL1);
+      let bestL2 = '';
+      if (taxObj && taxObj.subcategories.length > 0) {
+        bestL2 = taxObj.subcategories[0];
+        let maxL2 = 0;
+        for (const [l2, kws] of Object.entries(L2_KEYWORDS[bestL1] || {})) {
+          const s = kws.reduce((acc, kw) => acc + (text.includes(kw) ? 1 : 0), 0);
+          if (s > maxL2) { maxL2 = s; bestL2 = l2; }
+        }
+      }
+
+      return {
+        id: 'xhs-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        title,
+        level1: bestL1,
+        level2: bestL2,
+        summary,
+        likes: 0,
+        postUrl,
+        tags: tags.slice(0, 3),
+        date: new Date().toISOString().slice(0, 10)
+      };
+    }
+
+    // ==================== STATE ====================
+    let state = {
+      notes: [],
+      savedIds: [],
+      activeL1: 'all', // 'all' | 'saved' | Level1 ID
+      activeL2: 'all',
+      search: '',
+      sortBy: 'likes',
+      editMode: false,
+      bindingId: null,
+      consoleTab: 'import',
+      parsedPreview: []
+    };
+
+    async function loadState() {
+      try {
+        const res = await fetch('./notes.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const remoteNotes = Array.isArray(data) ? data : (data.notes || []);
+          if (data.lastSyncedAt) {
+            const el = document.getElementById('footer-sync-meta');
+            if (el) el.textContent = `最近同步：${data.lastSyncedAt}（每 24 小时自动检查更新）`;
+          }
+          if (remoteNotes.length > 0) {
+            state.notes = remoteNotes;
+            const s = localStorage.getItem(STORAGE_KEY_SAVED);
+            state.savedIds = s ? JSON.parse(s) : [];
+            return;
+          }
+        }
+      } catch (e) {}
+      try {
+        const n = localStorage.getItem(STORAGE_KEY_NOTES);
+        state.notes = n ? JSON.parse(n) : [...INITIAL_NOTES];
+        const s = localStorage.getItem(STORAGE_KEY_SAVED);
+        state.savedIds = s ? JSON.parse(s) : [];
+      } catch (e) {
+        state.notes = [...INITIAL_NOTES];
+        state.savedIds = [];
+      }
+    }
+
+    function saveNotes() {
+      try { localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(state.notes)); } catch (e) {}
+    }
+    function saveBookmarks() {
+      try { localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(state.savedIds)); } catch (e) {}
+    }
+
+    // ==================== UTILITIES ====================
     let toastTimer = null;
-
-    /**
-     * 显示顶部轻提示消息（Toast）
-     */
-    function showToast(message) {
-      const banner = document.getElementById("toastBanner");
-      const textEl = document.getElementById("toastMessage");
-      textEl.textContent = message;
-
-      banner.classList.remove("opacity-0", "translate-y-2");
-      banner.classList.add("opacity-100", "translate-y-0");
-
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('translate-y-16', 'opacity-0');
+      el.classList.add('translate-y-0', 'opacity-100');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        banner.classList.remove("opacity-100", "translate-y-0");
-        banner.classList.add("opacity-0", "translate-y-2");
+        el.classList.add('translate-y-16', 'opacity-0');
+        el.classList.remove('translate-y-0', 'opacity-100');
       }, 2400);
     }
 
-    /**
-     * 转义 HTML 特殊字符，防止 XSS
-     */
-    function escapeHtml(str) {
-      if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    /**
-     * 转义正则特殊字符
-     */
-    function escapeRegExp(str) {
-      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    }
-
-    /**
-     * 高亮匹配关键词（支持多词空格分隔）
-     */
-    function highlightText(text, query) {
-      const safeText = escapeHtml(text);
-      const trimmed = query.trim();
-      if (!trimmed) return safeText;
-
-      const tokens = trimmed
-        .split(/\s+/)
-        .map((t) => t.trim())
-        .filter(Boolean)
-        .sort((a, b) => b.length - a.length);
-
-      if (tokens.length === 0) return safeText;
-
-      const pattern = new RegExp(`(${tokens.map(escapeRegExp).join("|")})`, "gi");
-      return safeText.replace(pattern, '<mark class="search-highlight">$1</mark>');
-    }
-
-    /**
-     * 渲染筛选按钮组
-     */
-    function renderFilterButtons() {
-      const entityContainer = document.getElementById("entityFilters");
-      const sceneContainer = document.getElementById("sceneFilters");
-      const statusContainer = document.getElementById("statusFilters");
-
-      entityContainer.innerHTML = ENTITY_OPTIONS.map((item) => {
-        const active = state.selectedEntity === item;
-        return `
-          <button
-            type="button"
-            onclick="selectFilter('entity', '${escapeHtml(item)}')"
-            class="rounded-xl px-3 py-1.5 text-xs font-medium transition sm:text-sm ${
-              active
-                ? "bg-slate-900 text-white shadow-xs"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200/80"
-            }"
-          >
-            ${escapeHtml(item)}
-          </button>
-        `;
-      }).join("");
-
-      sceneContainer.innerHTML = SCENE_OPTIONS.map((item) => {
-        const active = state.selectedScene === item;
-        return `
-          <button
-            type="button"
-            onclick="selectFilter('scene', '${escapeHtml(item)}')"
-            class="rounded-xl px-3 py-1.5 text-xs font-medium transition sm:text-sm ${
-              active
-                ? "bg-blue-700 text-white shadow-xs"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200/80"
-            }"
-          >
-            ${escapeHtml(item)}
-          </button>
-        `;
-      }).join("");
-
-      statusContainer.innerHTML = STATUS_OPTIONS.map((item) => {
-        const active = state.selectedStatus === item;
-        let activeClass = "bg-slate-900 text-white shadow-xs";
-        if (active && item === "现行有效") activeClass = "bg-emerald-600 text-white shadow-xs";
-        if (active && item === "重点关注/待核对") activeClass = "bg-amber-500 text-slate-950 shadow-xs";
-
-        return `
-          <button
-            type="button"
-            onclick="selectFilter('status', '${escapeHtml(item)}')"
-            class="rounded-xl px-3 py-1.5 text-xs font-medium transition sm:text-sm ${
-              active
-                ? activeClass
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200/80"
-            }"
-          >
-            ${escapeHtml(item)}
-          </button>
-        `;
-      }).join("");
-    }
-
-    /**
-     * 渲染快捷热搜词
-     */
-    function renderHotKeywords() {
-      const container = document.getElementById("hotKeywordsContainer");
-      container.innerHTML = HOT_KEYWORDS.map((kw) => {
-        const isCurrent = state.searchQuery.trim().toLowerCase() === kw.toLowerCase();
-        return `
-          <button
-            type="button"
-            onclick="applyHotKeyword('${escapeHtml(kw)}')"
-            class="shrink-0 rounded-full px-2.5 py-1 text-xs font-medium transition ${
-              isCurrent
-                ? "bg-amber-400 text-slate-950 ring-1 ring-amber-500/40"
-                : "bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-blue-700"
-            }"
-          >
-            ${escapeHtml(kw)}
-          </button>
-        `;
-      }).join("");
-    }
-
-    /**
-     * 点击热搜词
-     */
-    function applyHotKeyword(kw) {
-      const input = document.getElementById("searchInput");
-      if (state.searchQuery.trim() === kw) {
-        state.searchQuery = "";
-        input.value = "";
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
       } else {
-        state.searchQuery = kw;
-        input.value = kw;
+        fallbackCopy(text, msg);
       }
-      toggleClearButton();
-      renderHotKeywords();
-      renderPolicies();
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('复制失败'); }
+      document.body.removeChild(ta);
     }
 
-    /**
-     * 清空搜索框
-     */
-    function clearSearch() {
-      const input = document.getElementById("searchInput");
-      state.searchQuery = "";
-      input.value = "";
-      toggleClearButton();
-      renderHotKeywords();
-      renderPolicies();
-      input.focus();
+    function getTaxMeta(l1) {
+      return TAXONOMY.find(t => t.id === l1) || { badge: 'bg-slate-100 text-slate-700 border-slate-200', subcategories: [] };
     }
 
-    function toggleClearButton() {
-      const btn = document.getElementById("clearSearchBtn");
-      if (state.searchQuery.trim().length > 0) {
-        btn.classList.remove("hidden");
+    // ==================== RENDER ====================
+    function renderNavTabs() {
+      const l1Wrap = document.getElementById('l1-tabs');
+      const allActive = state.activeL1 === 'all';
+      const tabsHtml = [
+        `<button type="button" data-l1="all" class="l1-tab-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
+          allActive ? 'bg-slate-900 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900'
+        }">全部 <span class="text-xs ${allActive ? 'text-slate-300' : 'text-slate-400'}">${state.notes.length}</span></button>`,
+        ...TAXONOMY.map(t => {
+          const cnt = state.notes.filter(n => n.level1 === t.id).length;
+          const active = state.activeL1 === t.id;
+          return `<button type="button" data-l1="${escapeHtml(t.id)}" class="l1-tab-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
+            active ? 'bg-teal-700 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200 hover:border-teal-300 hover:text-teal-800'
+          }">${escapeHtml(t.label)} <span class="text-xs ${active ? 'text-teal-200' : 'text-slate-400'}">${cnt}</span></button>`;
+        })
+      ].join('');
+      l1Wrap.innerHTML = tabsHtml;
+
+      // Saved button state
+      const savedBtn = document.getElementById('saved-filter-btn');
+      document.getElementById('saved-count-badge').textContent = state.savedIds.length;
+      if (state.activeL1 === 'saved') {
+        savedBtn.classList.add('border-teal-600', 'bg-teal-50', 'text-teal-800');
       } else {
-        btn.classList.add("hidden");
+        savedBtn.classList.remove('border-teal-600', 'bg-teal-50', 'text-teal-800');
       }
-    }
 
-    /**
-     * 选择分类筛选项
-     */
-    function selectFilter(dimension, value) {
-      if (dimension === "entity") state.selectedEntity = value;
-      if (dimension === "scene") state.selectedScene = value;
-      if (dimension === "status") state.selectedStatus = value;
-
-      renderFilterButtons();
-      renderPolicies();
-    }
-
-    /**
-     * 重置所有筛选与搜索
-     */
-    function resetAllFilters() {
-      state.searchQuery = "";
-      state.selectedEntity = "全部";
-      state.selectedScene = "全部";
-      state.selectedStatus = "全部";
-
-      document.getElementById("searchInput").value = "";
-      toggleClearButton();
-      renderHotKeywords();
-      renderFilterButtons();
-      renderPolicies();
-      showToast("已重置全部筛选条件");
-    }
-
-    /**
-     * 切换单张卡片的政策依据详情展开/折叠
-     */
-    function toggleDetails(id) {
-      if (state.expandedCardIds.has(id)) {
-        state.expandedCardIds.delete(id);
+      // Level-2 Bar
+      const l2Wrap = document.getElementById('l2-bar');
+      const activeTax = TAXONOMY.find(t => t.id === state.activeL1);
+      if (activeTax && activeTax.subcategories.length > 0) {
+        l2Wrap.classList.remove('hidden');
+        const l1Count = state.notes.filter(n => n.level1 === activeTax.id).length;
+        l2Wrap.innerHTML = [
+          `<span class="ds-caption text-slate-400 mr-1 shrink-0">细分场景：</span>`,
+          `<button type="button" data-l2="all" class="l2-pill-btn shrink-0 px-3 py-1 rounded-full ds-caption font-medium transition-colors ${
+            state.activeL2 === 'all' ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300'
+          }">全部 (${l1Count})</button>`,
+          ...activeTax.subcategories.map(sub => {
+            const cnt = state.notes.filter(n => n.level1 === activeTax.id && n.level2 === sub).length;
+            const active = state.activeL2 === sub;
+            return `<button type="button" data-l2="${escapeHtml(sub)}" class="l2-pill-btn shrink-0 px-3 py-1 rounded-full ds-caption font-medium transition-colors ${
+              active ? 'bg-teal-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:border-teal-300 hover:text-teal-800'
+            }">${escapeHtml(sub)} (${cnt})</button>`;
+          })
+        ].join('');
       } else {
-        state.expandedCardIds.add(id);
-      }
-      renderPolicies();
-    }
-
-    /**
-     * 复制文本到剪贴板（兼容 iframe / 非安全上下文回退）
-     */
-    function copyTextToClipboard(text, successMsg = "已复制到剪贴板") {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(
-            () => showToast(successMsg),
-            () => fallbackCopy(text, successMsg)
-          );
-        } else {
-          fallbackCopy(text, successMsg);
-        }
-      } catch (err) {
-        fallbackCopy(text, successMsg);
+        l2Wrap.classList.add('hidden');
       }
     }
 
-    function fallbackCopy(text, successMsg) {
-      try {
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.style.position = "fixed";
-        textarea.style.left = "-9999px";
-        textarea.style.top = "0";
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
-        const ok = document.execCommand("copy");
-        document.body.removeChild(textarea);
-        showToast(ok ? successMsg : "复制失败，请手动长按选择复制");
-      } catch (e) {
-        showToast("当前环境不支持自动复制，请手动选择复制");
-      }
-    }
-
-    /**
-     * 过滤符合条件的政策数据
-     */
-    function getFilteredPolicies() {
-      const tokens = state.searchQuery
-        .trim()
-        .toLowerCase()
-        .split(/\s+/)
-        .filter(Boolean);
-
-      return state.policies.filter((item) => {
-        // 1. 适用主体匹配
-        if (
-          state.selectedEntity !== "全部" &&
-          !(Array.isArray(item.entities) && item.entities.includes(state.selectedEntity))
-        ) {
-          return false;
+    function getFilteredNotes() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.notes.filter(n => {
+        if (state.activeL1 === 'saved') {
+          if (!state.savedIds.includes(n.id)) return false;
+        } else if (state.activeL1 !== 'all') {
+          if (n.level1 !== state.activeL1) return false;
+          if (state.activeL2 !== 'all' && n.level2 !== state.activeL2) return false;
         }
-
-        // 2. 业务场景匹配
-        if (
-          state.selectedScene !== "全部" &&
-          !(Array.isArray(item.scenes) && item.scenes.includes(state.selectedScene))
-        ) {
-          return false;
+        if (q) {
+          const hay = [n.title, n.summary, n.level1, n.level2, ...(n.tags || [])].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
         }
-
-        // 3. 时效状态匹配
-        if (state.selectedStatus !== "全部" && item.status !== state.selectedStatus) {
-          return false;
-        }
-
-        // 4. 关键词多词与匹配（标题、3条大白话、政策依据、实操提示、主体、场景、小红书标题）
-        if (tokens.length > 0) {
-          const searchableBlob = [
-            item.title,
-            ...(item.summary3 || []),
-            item.basis,
-            item.practicalTips,
-            ...(item.entities || []),
-            ...(item.scenes || []),
-            item.xhsTitle
-          ]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase();
-
-          const allMatch = tokens.every((tk) => searchableBlob.includes(tk));
-          if (!allMatch) return false;
-        }
-
         return true;
       });
-    }
 
-    /**
-     * 更新筛选结果计数与条件摘要
-     */
-    function updateFilterMeta(count) {
-      document.getElementById("resultCount").textContent = String(count);
-
-      const parts = [];
-      if (state.selectedEntity !== "全部") parts.push(`主体：${state.selectedEntity}`);
-      if (state.selectedScene !== "全部") parts.push(`场景：${state.selectedScene}`);
-      if (state.selectedStatus !== "全部") parts.push(`状态：${state.selectedStatus}`);
-      if (state.searchQuery.trim()) parts.push(`关键词：“${state.searchQuery.trim()}”`);
-
-      const summaryEl = document.getElementById("activeFilterSummary");
-      if (parts.length > 0) {
-        summaryEl.textContent = `已选 ${parts.join(" · ")}`;
-        summaryEl.classList.remove("hidden");
+      if (state.sortBy === 'likes') {
+        list.sort((a, b) => (b.likes || 0) - (a.likes || 0));
       } else {
-        summaryEl.textContent = "全部政策";
-        summaryEl.classList.remove("hidden");
+        list.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       }
+      return list;
     }
 
-    /**
-     * 渲染政策卡片列表
-     */
-    function renderPolicies() {
-      const filtered = getFilteredPolicies();
-      const grid = document.getElementById("policyGrid");
-      const emptyState = document.getElementById("emptyState");
+    function renderFeed() {
+      const list = getFilteredNotes();
+      document.getElementById('feed-count').textContent = list.length;
+      document.getElementById('clear-search-btn').classList.toggle('hidden', state.search.trim() === '');
 
-      updateFilterMeta(filtered.length);
+      const hasFilter = state.activeL1 !== 'all' || state.search.trim() !== '';
+      document.getElementById('reset-all-btn').classList.toggle('hidden', !hasFilter);
 
-      if (filtered.length === 0) {
-        grid.innerHTML = "";
-        emptyState.classList.remove("hidden");
+      let heading = '全部小红书笔记';
+      if (state.activeL1 === 'saved') heading = '我的收藏夹';
+      else if (state.activeL1 !== 'all') {
+        heading = state.activeL2 !== 'all' ? `${state.activeL1} · ${state.activeL2}` : state.activeL1;
+      }
+      document.getElementById('feed-heading').textContent = heading;
+
+      const grid = document.getElementById('notes-grid');
+      const empty = document.getElementById('empty-state');
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
         return;
       }
+      empty.classList.add('hidden');
 
-      emptyState.classList.add("hidden");
-      const q = state.searchQuery;
+      grid.innerHTML = list.map(n => {
+        const meta = getTaxMeta(n.level1);
+        const isSaved = state.savedIds.includes(n.id);
+        const hasUrl = !!n.postUrl;
 
-      grid.innerHTML = filtered
-        .map((item) => {
-          const isExpanded = state.expandedCardIds.has(item.id);
-          const isEffective = item.status === "现行有效";
+        // Unified Red CTA Button on EVERY card:
+        // If postUrl is bound -> direct <a target="_blank"> to the exact Xiaohongshu post
+        // If not yet bound -> opens bind modal cleanly (never silently redirects to homepage)
+        const redActionHtml = hasUrl
+          ? `<a href="${escapeHtml(n.postUrl)}" target="_blank" rel="noopener noreferrer" class="ds-btn-xhs inline-flex items-center justify-center gap-1.5 px-4 py-2 ds-caption font-semibold">
+               <span>去小红书看原帖</span>
+               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+             </a>`
+          : `<button type="button" data-bind-id="${escapeHtml(n.id)}" class="open-bind-btn ds-btn-xhs inline-flex items-center justify-center gap-1.5 px-4 py-2 ds-caption font-semibold" title="点击绑定该篇小红书单篇原帖链接">
+               <span>去小红书看原帖</span>
+               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+             </button>`;
 
-          const statusBadge = isEffective
-            ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-                 <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                 ${escapeHtml(item.status)}
-               </span>`
-            : `<span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-600/25">
-                 <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-                 ${escapeHtml(item.status)}
-               </span>`;
-
-          const entityTags = (item.entities || [])
-            .map(
-              (ent) =>
-                `<span class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">${highlightText(ent, q)}</span>`
-            )
-            .join("");
-
-          const sceneTags = (item.scenes || [])
-            .map(
-              (sc) =>
-                `<span class="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">${highlightText(sc, q)}</span>`
-            )
-            .join("");
-
-          const summaryItems = (item.summary3 || [])
-            .slice(0, 3)
-            .map(
-              (line, idx) => `
-                <li class="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
-                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-900 text-[11px] font-bold text-white">
-                    ${idx + 1}
-                  </span>
-                  <span>${highlightText(line, q)}</span>
-                </li>
-              `
-            )
-            .join("");
-
-          const safeUrl = escapeHtml(item.xhsUrl || "https://www.xiaohongshu.com");
-
-          return `
-            <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-cardHover">
-              <div>
-                <!-- 卡片顶部：状态徽章 + 更新日期 -->
-                <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-2">
-                    ${statusBadge}
-                    ${entityTags}
-                    ${sceneTags}
-                  </div>
-                  <span class="text-xs text-slate-400">更新于 ${escapeHtml(item.updatedAt || "近期")}</span>
+        return `
+          <article class="ds-card p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <!-- Top Metadata Row -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md ds-caption font-semibold border ${meta.badge}">${escapeHtml(n.level1)}</span>
+                  ${n.level2 ? `<span class="px-2.5 py-0.5 rounded-md ds-caption font-medium bg-slate-100 text-slate-700">${escapeHtml(n.level2)}</span>` : ''}
                 </div>
-
-                <!-- 政策标题 -->
-                <h2 class="text-lg font-bold leading-snug text-slate-900">
-                  ${highlightText(item.title, q)}
-                </h2>
-
-                <!-- 大白话核心结论区 -->
-                <div class="mt-3.5 rounded-xl border border-slate-100 bg-slate-50/80 p-3.5">
-                  <div class="mb-2 flex items-center justify-between">
-                    <span class="text-xs font-bold tracking-wide text-slate-600">
-                      📌 大白话核心结论（10 秒速览）
-                    </span>
-                  </div>
-                  <ul class="space-y-2.5">
-                    ${summaryItems}
-                  </ul>
-                </div>
-
-                <!-- 可展开/折叠的政策依据与实操提示 -->
-                <div class="mt-3.5">
-                  <button
-                    type="button"
-                    onclick="toggleDetails('${escapeHtml(item.id)}')"
-                    aria-expanded="${isExpanded}"
-                    class="flex w-full items-center justify-between rounded-xl border border-slate-200/90 bg-white px-3.5 py-2.5 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-50 sm:text-sm"
-                  >
-                    <span>📄 政策依据与实操提示</span>
-                    <span class="inline-flex items-center gap-1 text-xs font-medium text-blue-700">
-                      <span>${isExpanded ? "收起详情" : "展开查看"}</span>
-                      <svg
-                        class="h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        viewBox="0 0 24 24"
-                      >
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </span>
-                  </button>
-
-                  ${
-                    isExpanded
-                      ? `
-                        <div class="mt-2 space-y-2.5 rounded-xl border border-blue-100 bg-blue-50/40 p-3.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
-                          <div>
-                            <span class="font-semibold text-slate-900">参考依据：</span>
-                            <span>${highlightText(item.basis || "以最新官方公布文件为准", q)}</span>
-                          </div>
-                          <div class="border-t border-blue-100/80 pt-2">
-                            <span class="font-semibold text-blue-900">实操提示：</span>
-                            <span>${highlightText(item.practicalTips || "结合实际业务口径办理。", q)}</span>
-                          </div>
-                          ${
-                            item.xhsTitle
-                              ? `<div class="border-t border-blue-100/80 pt-2 text-xs text-slate-500">
-                                   对应小红书笔记：<span class="font-medium text-slate-700">${highlightText(item.xhsTitle, q)}</span>
-                                 </div>`
-                              : ""
-                          }
-                        </div>
-                      `
-                      : ""
-                  }
-                </div>
+                <span class="inline-flex items-center gap-1 ds-caption text-slate-400" title="小红书点赞数">
+                  <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-400"></i>
+                  ${n.likes || 0}
+                </span>
               </div>
 
-              <!-- 卡片底部：查看小红书原笔记 + 复制原链 -->
-              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
-                <button
-                  type="button"
-                  onclick="copyTextToClipboard('${safeUrl}', '小红书笔记链接已复制')"
-                  class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
-                  title="复制小红书原笔记链接"
-                >
-                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                  </svg>
-                  <span>复制原链</span>
+              <!-- Title -->
+              <h3 class="ds-card-title text-slate-900">
+                ${escapeHtml(n.title)}
+              </h3>
+
+              <!-- Summary with generous CJK line-height -->
+              <p class="ds-body line-clamp-2">
+                ${escapeHtml(n.summary)}
+              </p>
+
+              <!-- Tags -->
+              ${(n.tags && n.tags.length > 0) ? `
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  ${n.tags.map(t => `<span class="ds-caption text-slate-500 bg-slate-50 border border-slate-200/70 px-2.5 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Action Footer -->
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1">
+                <button type="button" data-save-id="${escapeHtml(n.id)}" class="save-btn p-2 rounded-xl text-slate-400 hover:text-teal-700 hover:bg-teal-50 transition-colors" title="${isSaved ? '取消收藏' : '收藏笔记'}">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'text-teal-600 fill-teal-600' : ''}"></i>
                 </button>
-
-                <a
-                  href="${safeUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700 sm:text-sm"
-                >
-                  <span>查看小红书原笔记</span>
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
+                ${hasUrl ? `
+                  <button type="button" data-copy-url="${escapeHtml(n.postUrl)}" class="copy-url-btn p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" title="复制原帖链接">
+                    <i data-lucide="link-2" class="w-4 h-4"></i>
+                  </button>
+                ` : ''}
+                ${state.editMode ? `
+                  <button type="button" data-bind-id="${escapeHtml(n.id)}" class="open-bind-btn p-2 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors" title="编辑原帖链接或分类">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" data-del-id="${escapeHtml(n.id)}" class="del-btn p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="删除笔记">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                ` : ''}
               </div>
-            </article>
-          `;
-        })
-        .join("");
+
+              ${redActionHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    /**
-     * 打开一对一咨询弹窗
-     */
-    function openConsultModal(prefillText = "") {
-      const modal = document.getElementById("consultModal");
-      const textarea = document.getElementById("consultQuestionInput");
-      if (prefillText && !textarea.value.trim()) {
-        textarea.value = prefillText;
-      }
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.body.classList.add("overflow-hidden");
+    function renderAll() {
+      renderNavTabs();
+      renderFeed();
+      if (window.lucide) lucide.createIcons();
     }
 
-    /**
-     * 关闭一对一咨询弹窗
-     */
-    function closeConsultModal() {
-      const modal = document.getElementById("consultModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      document.body.classList.remove("overflow-hidden");
-    }
+    // ==================== MODALS ====================
+    function populateBindSelects(l1Val, l2Val) {
+      const l1Sel = document.getElementById('bind-l1');
+      const l2Sel = document.getElementById('bind-l2');
+      l1Sel.innerHTML = TAXONOMY.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.label)}</option>`).join('');
+      l1Sel.value = l1Val || TAXONOMY[0].id;
 
-    /**
-     * 一键复制微信号与问题摘要
-     */
-    function copyQuestionBundle() {
-      const wechatId = document.getElementById("wechatIdText").innerText.trim();
-      const question = document.getElementById("consultQuestionInput").value.trim();
-      const bundle = question
-        ? `微信号：${wechatId}（备注：小红书查税）\n我的问题：${question}`
-        : `微信号：${wechatId}（备注：小红书查税）`;
-
-      copyTextToClipboard(bundle, "微信号与问题摘要已复制，去微信粘贴发送吧");
-    }
-
-    /**
-     * 尝试从外部 `policies.json` 加载最新 AI Agent 同步数据
-     */
-    async function tryLoadExternalJson() {
-      const badge = document.getElementById("dataSourceBadge");
-      try {
-        const res = await fetch("./policies.json", { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : Array.isArray(data.policies) ? data.policies : null;
-        if (list && list.length > 0) {
-          state.policies = list;
-          badge.textContent = `已同步外部 policies.json（共 ${list.length} 条） · 实时检索已就绪`;
-          renderPolicies();
+      const refreshL2 = (selL1, targetL2) => {
+        const tax = TAXONOMY.find(t => t.id === selL1);
+        if (!tax || tax.subcategories.length === 0) {
+          l2Sel.innerHTML = '<option value="">（无二级分类）</option>';
+          l2Sel.disabled = true;
+        } else {
+          l2Sel.disabled = false;
+          l2Sel.innerHTML = tax.subcategories.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+          l2Sel.value = tax.subcategories.includes(targetL2) ? targetL2 : tax.subcategories[0];
         }
-      } catch (e) {
-        // 本地直接打开 file:// 或尚无 policies.json 时保持内置示例数据正常运行
-      }
+      };
+      refreshL2(l1Sel.value, l2Val);
+      l1Sel.onchange = () => refreshL2(l1Sel.value, '');
     }
 
-    // 绑定事件监听
-    document.addEventListener("DOMContentLoaded", () => {
-      renderFilterButtons();
-      renderHotKeywords();
-      renderPolicies();
-      tryLoadExternalJson();
+    function openBindModal(id) {
+      const note = state.notes.find(n => n.id === id);
+      if (!note) return;
+      state.bindingId = id;
+      document.getElementById('bind-title-preview').textContent = note.title;
+      document.getElementById('bind-url-input').value = note.postUrl || '';
+      document.getElementById('bind-summary').value = note.summary || '';
+      populateBindSelects(note.level1, note.level2);
+      document.getElementById('bind-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
 
-      const searchInput = document.getElementById("searchInput");
-      searchInput.addEventListener("input", (e) => {
-        state.searchQuery = e.target.value;
-        toggleClearButton();
-        renderHotKeywords();
-        renderPolicies();
+    function closeBindModal() {
+      document.getElementById('bind-modal').classList.add('hidden');
+      state.bindingId = null;
+    }
+
+    function switchConsoleTab(tab) {
+      state.consoleTab = tab;
+      ['import', 'sync24h', 'design'].forEach(t => {
+        document.getElementById(`console-tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.console-tab-btn').forEach(btn => {
+        const active = btn.dataset.consoleTab === tab;
+        btn.className = active
+          ? 'console-tab-btn pb-2.5 font-semibold border-b-2 border-slate-900 text-slate-900'
+          : 'console-tab-btn pb-2.5 font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800';
+      });
+    }
+
+    function openConsole(initialTab) {
+      state.parsedPreview = [];
+      document.getElementById('parse-preview-list').innerHTML = '';
+      document.getElementById('confirm-import-btn').disabled = true;
+      switchConsoleTab(initialTab || 'import');
+      document.getElementById('console-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeConsole() {
+      document.getElementById('console-modal').classList.add('hidden');
+    }
+
+    function renderParsePreview() {
+      const wrap = document.getElementById('parse-preview-list');
+      const items = state.parsedPreview;
+      document.getElementById('confirm-import-btn').disabled = items.length === 0;
+      wrap.innerHTML = items.map((item, idx) => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 ds-caption space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-slate-900 truncate">${idx + 1}. ${escapeHtml(item.title)}</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 font-semibold">${escapeHtml(item.level1)}</span>
+              ${item.level2 ? `<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700">${escapeHtml(item.level2)}</span>` : ''}
+            </div>
+          </div>
+          <div class="text-[11px] truncate ${item.postUrl ? 'text-teal-700' : 'text-amber-700'}">
+            ${item.postUrl ? '原帖直达：' + escapeHtml(item.postUrl) : '未检测到单篇 URL（入库后可点红色按钮补充）'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== EVENTS ====================
+    function initEvents() {
+      const searchInput = document.getElementById('search-input');
+
+      // Keyboard shortcut '/' for instant search
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === 'Escape') {
+          closeBindModal();
+          closeConsole();
+        }
       });
 
-      // 点击弹窗遮罩关闭
-      const modal = document.getElementById("consultModal");
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) {
-          closeConsultModal();
-        }
+      const resetAll = () => {
+        state.activeL1 = 'all';
+        state.activeL2 = 'all';
+        state.search = '';
+        searchInput.value = '';
+        renderAll();
+      };
+
+      document.getElementById('brand-reset-btn').addEventListener('click', resetAll);
+      document.getElementById('reset-all-btn').addEventListener('click', resetAll);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetAll);
+
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderFeed();
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('clear-search-btn').addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        renderFeed();
+        if (window.lucide) lucide.createIcons();
       });
 
-      // ESC 键关闭弹窗
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !modal.classList.contains("hidden")) {
-          closeConsultModal();
+      document.querySelectorAll('.quick-kw-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.search = btn.dataset.quickKw;
+          searchInput.value = btn.dataset.quickKw;
+          state.activeL1 = 'all';
+          state.activeL2 = 'all';
+          renderAll();
+        });
+      });
+
+      document.getElementById('sort-select').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderFeed();
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('edit-mode-toggle').addEventListener('change', (e) => {
+        state.editMode = e.target.checked;
+        renderFeed();
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('saved-filter-btn').addEventListener('click', () => {
+        state.activeL1 = state.activeL1 === 'saved' ? 'all' : 'saved';
+        state.activeL2 = 'all';
+        renderAll();
+      });
+
+      // Console openers
+      document.getElementById('open-console-btn').addEventListener('click', () => openConsole('import'));
+      document.getElementById('sync-status-btn').addEventListener('click', () => openConsole('sync24h'));
+      document.getElementById('empty-import-btn').addEventListener('click', () => openConsole('import'));
+
+      // Console close & tabs
+      document.getElementById('close-console-modal').addEventListener('click', closeConsole);
+      document.getElementById('close-console-footer').addEventListener('click', closeConsole);
+      document.getElementById('console-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'console-modal') closeConsole();
+      });
+      document.querySelectorAll('.console-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchConsoleTab(btn.dataset.consoleTab));
+      });
+
+      // Console import actions
+      document.getElementById('fill-sample-btn').addEventListener('click', () => {
+        document.getElementById('bulk-input').value =
+          '新版增值税申报注意事项❗\nhttps://www.xiaohongshu.com/explore/67a1b2c3d4e5f60001\n汇总新版申报表核心注意事项 #增值税 #纳税申报\n---\n' +
+          '企业所得税资产损失税前扣除实务\nhttps://www.xiaohongshu.com/explore/67a1b2c3d4e5f60002\n坏账与报废资产留存备查清单 #企业所得税 #资产损失';
+      });
+
+      document.getElementById('run-parse-btn').addEventListener('click', () => {
+        const raw = document.getElementById('bulk-input').value.trim();
+        if (!raw) { showToast('请先粘贴小红书分享文案'); return; }
+        const blocks = raw.split(/\n\s*---+\s*\n|\n{2,}/).map(b => b.trim()).filter(Boolean);
+        state.parsedPreview = blocks.map(autoClassify);
+        renderParsePreview();
+      });
+
+      document.getElementById('confirm-import-btn').addEventListener('click', () => {
+        if (state.parsedPreview.length === 0) return;
+        let added = 0, updated = 0;
+        state.parsedPreview.forEach(item => {
+          const existing = state.notes.find(n => n.title === item.title);
+          if (existing) {
+            if (item.postUrl) existing.postUrl = item.postUrl;
+            existing.level1 = item.level1;
+            existing.level2 = item.level2;
+            updated += 1;
+          } else {
+            state.notes.unshift(item);
+            added += 1;
+          }
+        });
+        saveNotes();
+        document.getElementById('bulk-input').value = '';
+        closeConsole();
+        renderAll();
+        showToast(`收录完成：新增 ${added} 篇，更新 ${updated} 篇`);
+      });
+
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        state.notes = [...INITIAL_NOTES];
+        saveNotes();
+        closeConsole();
+        renderAll();
+        showToast('已恢复初始 8 篇记录');
+      });
+
+      // Export & Import JSON
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.notes, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'notes.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('已导出 notes.json');
+      });
+
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const arr = JSON.parse(ev.target.result);
+            if (!Array.isArray(arr)) throw new Error('invalid');
+            state.notes = arr;
+            saveNotes();
+            closeConsole();
+            renderAll();
+            showToast(`已导入 ${arr.length} 篇笔记`);
+          } catch (err) {
+            showToast('JSON 格式有误');
+          }
+        };
+        reader.readAsText(f);
+        e.target.value = '';
+      });
+
+      // Bind modal events
+      document.getElementById('close-bind-modal').addEventListener('click', closeBindModal);
+      document.getElementById('cancel-bind-btn').addEventListener('click', closeBindModal);
+      document.getElementById('bind-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'bind-modal') closeBindModal();
+      });
+      document.getElementById('bind-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const note = state.notes.find(n => n.id === state.bindingId);
+        if (!note) return;
+        const raw = document.getElementById('bind-url-input').value.trim();
+        const extracted = extractPostUrl(raw) || (raw.startsWith('http') ? raw : '');
+        if (!extracted) {
+          showToast('未检测到有效的小红书帖子链接');
+          return;
+        }
+        note.postUrl = extracted;
+        note.level1 = document.getElementById('bind-l1').value;
+        note.level2 = document.getElementById('bind-l2').disabled ? '' : document.getElementById('bind-l2').value;
+        const sum = document.getElementById('bind-summary').value.trim();
+        if (sum) note.summary = sum;
+        saveNotes();
+        closeBindModal();
+        renderAll();
+        showToast('已绑定原帖链接，现在点击红色按钮即可直达');
+      });
+
+      // Delegated clicks
+      document.addEventListener('click', (e) => {
+        const l1Btn = e.target.closest('.l1-tab-btn');
+        if (l1Btn) {
+          state.activeL1 = l1Btn.dataset.l1;
+          state.activeL2 = 'all';
+          renderAll();
+          return;
+        }
+        const l2Btn = e.target.closest('.l2-pill-btn');
+        if (l2Btn) {
+          state.activeL2 = l2Btn.dataset.l2;
+          renderAll();
+          return;
+        }
+        const saveBtn = e.target.closest('.save-btn');
+        if (saveBtn) {
+          const id = saveBtn.dataset.saveId;
+          const idx = state.savedIds.indexOf(id);
+          if (idx >= 0) {
+            state.savedIds.splice(idx, 1);
+            showToast('已移出收藏');
+          } else {
+            state.savedIds.push(id);
+            showToast('已收藏该笔记');
+          }
+          saveBookmarks();
+          renderAll();
+          return;
+        }
+        const bindBtn = e.target.closest('.open-bind-btn');
+        if (bindBtn) {
+          openBindModal(bindBtn.dataset.bindId);
+          return;
+        }
+        const delBtn = e.target.closest('.del-btn');
+        if (delBtn) {
+          const id = delBtn.dataset.delId;
+          state.notes = state.notes.filter(n => n.id !== id);
+          saveNotes();
+          renderAll();
+          showToast('已删除笔记');
+          return;
+        }
+        const copyBtn = e.target.closest('.copy-url-btn');
+        if (copyBtn) {
+          copyText(copyBtn.dataset.copyUrl, '单篇小红书原帖链接已复制');
+          return;
         }
       });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadState();
+      initEvents();
+      renderAll();
     });
   </script>
 </body>
