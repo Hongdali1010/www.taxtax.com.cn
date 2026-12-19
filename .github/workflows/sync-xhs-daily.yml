@@ -1,0 +1,44 @@
+name: 每24小时自动同步小红书笔记并归类
+
+on:
+  schedule:
+    # 每天 UTC 01:00 = 北京时间 09:00 自动运行一次（每24小时）
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 执行小红书笔记同步与税种自动归类
+        env:
+          XHS_RSS_URL: ${{ secrets.XHS_RSS_URL }}
+          XHS_FEED_JSON_URL: ${{ secrets.XHS_FEED_JSON_URL }}
+          LLM_API_URL: ${{ secrets.LLM_API_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: |
+          python3 sync_xhs.py --output notes.json
+
+      - name: 如有新增或更新则自动提交并触发上线
+        run: |
+          git config user.name "shuigehaojue-sync-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add notes.json
+          if git diff --cached --quiet; then
+            echo "暂无新增笔记，跳过提交"
+          else
+            git commit -m "chore: 每24小时自动同步小红书财税笔记 ($(date +'%Y-%m-%d'))"
+            git push
+          fi
