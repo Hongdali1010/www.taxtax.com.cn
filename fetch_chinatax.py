@@ -4,9 +4,9 @@
 自动提炼「速记口诀 + 核心要点」并生成「政策填空自测题」，输出为 policies.json。
 
 可选环境变量（推荐配置，用于高质量总结与出题）：
-  LLM_API_URL   如 https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+  LLM_API_URL   如 https://api.deepseek.com/v1/chat/completions
   LLM_API_KEY   你的 API Key
-  LLM_MODEL     如 gemini-2.5-flash（或 deepseek-chat）
+  LLM_MODEL     如 deepseek-chat（默认）
 未配置 LLM 时自动使用内置正则引擎提取百分比、天数、金额阈值生成填空题。
 """
 
@@ -89,21 +89,48 @@ def build_rule_based_memory(title: str, body: str, url: str) -> Dict:
 
     # Extract concise sentences with numbers/dates/rates for keyPoints & blanks
     sentences = [s.strip() for s in re.split(r"[。\n]", body) if 18 <= len(s.strip()) <= 110]
-    key_sents = [s for s in sentences if re.search(r"\d+(?:\.\d+)?%|\d+万元|\d+个工作日|\d+日|\d+年", s)][:4]
+    key_sents = [s for s in sentences if re.search(r"\d+(?:\.\d+)?%|\d+万元|\d+个工作日|\d+日|\d+年|不得|除外|视同", s)][:8]
     if not key_sents:
         key_sents = sentences[:3]
 
+    pitfalls = [
+        f"易错提醒：重点核对本文件适用边界、例外情形与施行起始时间（{eff_date}），避免沿用旧口径"
+    ]
     quizzes = []
-    for idx, sent in enumerate(key_sents[:2]):
+    for idx, sent in enumerate(key_sents):
         m = re.search(r"(\d+(?:\.\d+)?%|\d+万元|\d+个工作日|\d+天|\d+年\d{1,2}月\d{1,2}日)", sent)
         if m:
             ans = m.group(1)
             quizzes.append({
-                "id": f"auto-{abs(hash(url + str(idx))) % 10**8}",
+                "id": f"auto-fill-{abs(hash(url + str(idx))) % 10**8}",
+                "type": "fill",
+                "focus": "政策重点",
                 "template": sent.replace(ans, "___", 1) + "。",
                 "answers": [ans],
                 "hint": f"重点记忆该条款中的核心数字/日期（{tax_type}）",
                 "explanation": f"原文要点：{sent}。",
+            })
+    if key_sents:
+        j_sent = key_sents[0]
+        if "不得" in j_sent:
+            quizzes.append({
+                "id": f"auto-judge-{abs(hash(url + 'j')) % 10**8}",
+                "type": "judge",
+                "focus": "易错坑点",
+                "template": f"判断：{j_sent.replace('不得', '可以', 1)}。",
+                "answers": ["错误"],
+                "hint": "注意原文中的禁止性或限制性表述",
+                "explanation": f"错误！原文明确规定：{j_sent}。",
+            })
+        else:
+            quizzes.append({
+                "id": f"auto-judge-{abs(hash(url + 'j')) % 10**8}",
+                "type": "judge",
+                "focus": "实务关注",
+                "template": f"判断：{j_sent}。",
+                "answers": ["正确"],
+                "hint": "核对该条款是否为新政策原文核心要求",
+                "explanation": f"正确！依据原文：{j_sent}。",
             })
 
     return {
@@ -114,8 +141,9 @@ def build_rule_based_memory(title: str, body: str, url: str) -> Dict:
         "issueDate": datetime.date.today().isoformat(),
         "effectiveDate": eff_date,
         "sourceUrl": url,
-        "mnemonic": f"【速记口诀】{title}（{doc_no}），重点掌握下方 {len(key_sents)} 条核心数字与适用边界。",
+        "mnemonic": f"【速记口诀】{title}（{doc_no}），重点掌握下方 {len(key_sents)} 条核心数字、实务关注点与易错边界。",
         "keyPoints": key_sents or [title],
+        "pitfalls": pitfalls,
         "quizzes": quizzes,
     }
 
@@ -128,13 +156,19 @@ def enrich_with_llm(item: Dict, body: str) -> Dict:
         return item
 
     prompt = (
-        "你是注册税务师考试辅导专家。请将以下国家税务总局新政策提炼成方便快速记忆的格式，并出2-3道填空自测题。"
+        "你是资深注册税务师实务与考试辅导专家。请深入解读以下国家税务总局新政策，重点提炼："
+        "①新政策想表达的核心变化与重点；②实务操作中着重关注的口径与期限；③最容易踩坑、混淆的易错点。"
+        "请总结成方便快速记忆的要点，并不限题目数量，根据该政策的条款密度与实务复杂度，将所有重点关注点与易错坑点全部通过「填空题 + 判断题」相结合的方式出题覆盖（短政策可出3-5题，复杂/重磅政策可出6-12题甚至更多，确保每个易错点和核心口径都有对应自测题）。"
         "严格返回JSON对象（不要markdown代码块），字段为："
         "docNo（文号）、taxType（增值税/企业所得税/个人所得税/房产税/印花税/综合税政）、effectiveDate（施行日期）、"
-        "mnemonic（【速记口诀】开头的一句顺口溜，60字以内）、"
-        "keyPoints（3-4条含核心数字/条件的要点数组）、"
-        "quizzes（2-3道题数组，每题含 id, template（用 ___ 表示每个填空）, answers（对应答案字符串数组）, hint（简短记忆提示）, explanation（依据与解析））。\n"
-        f"标题：{item['title']}\n正文节选：\n{body[:2800]}"
+        "mnemonic（【速记口诀】开头的一句顺口溜，70字以内）、"
+        "keyPoints（3-5条核心重点与实务关注要点数组，突出关键数字/条件/申报口径）、"
+        "pitfalls（2-3条高频易错避坑提醒数组，以「易错点1：...」开头）、"
+        "quizzes（不限数量，按需全覆盖的题目数组，每题含 id, type（'fill' 表示填空题，'judge' 表示判断题）, focus（'易错坑点'/'政策重点'/'实务关注' 之一）, "
+        "template（填空题用 ___ 表示每个填空；判断题以「判断：」开头写出带常见误区或核心规则的陈述句）, "
+        "answers（填空题为对应答案字符串数组；判断题为 ['正确'] 或 ['错误']）, "
+        "hint（简短记忆提示）, explanation（直指法条依据与避坑原理解析））。\n"
+        f"标题：{item['title']}\n正文全文/节选：\n{body[:8000]}"
     )
     is_gemini_native = ("generativelanguage.googleapis.com" in api_url) or api_key.startswith("AQ.")
     if is_gemini_native:
@@ -171,7 +205,7 @@ def enrich_with_llm(item: Dict, body: str) -> Dict:
                 raw_txt = data["choices"][0]["message"]["content"].strip()
             txt = re.sub(r"^```json\s*|\s*```$", "", raw_txt)
             ai = json.loads(txt)
-            for k in ("docNo", "taxType", "effectiveDate", "mnemonic", "keyPoints", "quizzes"):
+            for k in ("docNo", "taxType", "effectiveDate", "mnemonic", "keyPoints", "pitfalls", "quizzes"):
                 if ai.get(k):
                     item[k] = ai[k]
     except Exception as exc:
