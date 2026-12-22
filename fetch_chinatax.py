@@ -4,9 +4,9 @@
 自动提炼「速记口诀 + 核心要点」并生成「政策填空自测题」，输出为 policies.json。
 
 可选环境变量（推荐配置，用于高质量总结与出题）：
-  LLM_API_URL   如 https://api.deepseek.com/v1/chat/completions
+  LLM_API_URL   如 https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
   LLM_API_KEY   你的 API Key
-  LLM_MODEL     如 deepseek-chat（默认）
+  LLM_MODEL     如 gemini-2.5-flash（或 deepseek-chat）
 未配置 LLM 时自动使用内置正则引擎提取百分比、天数、金额阈值生成填空题。
 """
 
@@ -136,21 +136,40 @@ def enrich_with_llm(item: Dict, body: str) -> Dict:
         "quizzes（2-3道题数组，每题含 id, template（用 ___ 表示每个填空）, answers（对应答案字符串数组）, hint（简短记忆提示）, explanation（依据与解析））。\n"
         f"标题：{item['title']}\n正文节选：\n{body[:2800]}"
     )
-    payload = json.dumps({
-        "model": model,
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.2,
-    }).encode("utf-8")
-    req = urllib.request.Request(
-        api_url,
-        data=payload,
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
-        method="POST",
-    )
+    is_gemini_native = ("generativelanguage.googleapis.com" in api_url) or api_key.startswith("AQ.")
+    if is_gemini_native:
+        target_model = model if model.startswith("gemini") else "gemini-2.5-flash"
+        target_url = f"https://generativelanguage.googleapis.com/v1beta/models/{target_model}:generateContent"
+        payload = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.2},
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            target_url,
+            data=payload,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            method="POST",
+        )
+    else:
+        payload = json.dumps({
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.2,
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            api_url,
+            data=payload,
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+            method="POST",
+        )
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-            txt = re.sub(r"^```json\s*|\s*```$", "", data["choices"][0]["message"]["content"].strip())
+            if is_gemini_native:
+                raw_txt = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            else:
+                raw_txt = data["choices"][0]["message"]["content"].strip()
+            txt = re.sub(r"^```json\s*|\s*```$", "", raw_txt)
             ai = json.loads(txt)
             for k in ("docNo", "taxType", "effectiveDate", "mnemonic", "keyPoints", "quizzes"):
                 if ai.get(k):
