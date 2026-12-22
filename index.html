@@ -152,6 +152,18 @@
         </div>
       </button>
 
+      <!-- Center Mode Switcher -->
+      <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl" aria-label="功能切换">
+        <button type="button" data-app-mode="notes" class="app-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-2xs transition-all">
+          小红书知识库
+        </button>
+        <button type="button" data-app-mode="policies" class="app-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+          <i data-lucide="brain" class="w-3.5 h-3.5 text-teal-600"></i>
+          <span>国税新政·自测</span>
+          <span id="nav-policy-badge" class="px-1.5 py-0.2 rounded-full bg-teal-100 text-teal-800 text-[10px] font-bold">6</span>
+        </button>
+      </nav>
+
       <!-- Right Controls: Sync Pill, Bookmarks, Creator Console -->
       <div class="flex items-center gap-2">
         <button type="button" id="sync-status-btn" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-600 ds-caption font-medium transition-colors" title="查看每24小时自动同步机制">
@@ -173,6 +185,7 @@
     </div>
   </header>
 
+  <div id="mode-notes-shell" class="flex-1 flex flex-col">
   <!-- ==================== HERO SEARCH SECTION ==================== -->
   <section class="bg-white border-b border-slate-200/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
@@ -266,6 +279,123 @@
       </div>
     </div>
   </main>
+
+  </div> <!-- /#mode-notes-shell -->
+
+  <!-- ==================== MODE 2: DAILY STA POLICIES & MEMORY QUIZ ==================== -->
+  <div id="mode-policies-shell" class="hidden flex-1 flex flex-col">
+    <section class="bg-white border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200/80 ds-caption font-medium text-teal-800 mb-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>每日 08:30 自动抓取国家税务总局 (chinatax.gov.cn) 新政</span>
+            </div>
+            <h1 class="ds-display text-slate-900">国税新政速记与填空自测</h1>
+            <p class="mt-2 ds-body">
+              把冗长公文提炼成「一句话口诀 + 核心数字红线」，通过主动回忆填空自测、对比官方标准答案与错题强化，快速记住最新财税政策。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" id="start-all-quiz-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors">
+              <i data-lucide="pen-line" class="w-4 h-4 text-teal-400"></i>
+              随机填空自测
+            </button>
+            <button type="button" id="start-weak-quiz-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs sm:text-sm font-semibold transition-colors">
+              <i data-lucide="rotate-ccw" class="w-4 h-4 text-amber-600"></i>
+              错题强化复习 (<span id="weak-quiz-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="ds-caption text-slate-500">已收录国税新政</div>
+            <div class="mt-1 text-xl font-bold text-slate-900"><span id="stat-policy-total">0</span> <span class="text-xs font-normal text-slate-400">篇</span></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="ds-caption text-slate-500">填空自测题库</div>
+            <div class="mt-1 text-xl font-bold text-slate-900"><span id="stat-quiz-total">0</span> <span class="text-xs font-normal text-slate-400">题</span></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
+            <div class="ds-caption text-emerald-800">已牢记掌握</div>
+            <div class="mt-1 text-xl font-bold text-emerald-700"><span id="stat-mastered-count">0</span> <span class="text-xs font-normal text-emerald-600" id="stat-mastered-pct">(0%)</span></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70">
+            <div class="ds-caption text-amber-800">待强化错题</div>
+            <div class="mt-1 text-xl font-bold text-amber-700"><span id="stat-weak-count">0</span> <span class="text-xs font-normal text-amber-600">题</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-[#F7F8FA] border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div id="policy-tax-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+        <span id="policy-sync-time" class="ds-caption text-slate-400">数据源：国家税务总局政策法规库</span>
+      </div>
+    </div>
+
+    <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+      <div id="policies-list" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: INTERACTIVE FILL-IN-THE-BLANK QUIZ ==================== -->
+  <div id="quiz-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 ds-caption font-semibold" id="quiz-mode-label">政策填空自测</span>
+            <span class="ds-caption text-slate-500" id="quiz-progress-text">第 1 / 3 题</span>
+          </div>
+          <h3 id="quiz-policy-title" class="font-bold text-slate-900 text-sm sm:text-base mt-1"></h3>
+        </div>
+        <button type="button" id="close-quiz-modal" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="h-1 bg-slate-100 w-full">
+        <div id="quiz-progress-bar" class="h-full bg-teal-600 transition-all duration-300" style="width: 33%"></div>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <div class="ds-caption text-slate-500 flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-teal-600"></i>
+          <span>先凭记忆在空格中输入你的答案，再点击「提交并核对答案」对比加深印象</span>
+        </div>
+        <div id="quiz-question-box" class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 text-base text-slate-900 leading-loose font-medium"></div>
+        <div id="quiz-submit-row" class="flex items-center justify-between gap-2">
+          <button type="button" id="quiz-hint-btn" class="ds-caption text-slate-500 hover:text-teal-700 underline underline-offset-2">想不起来？看一眼提示</button>
+          <button type="button" id="quiz-check-btn" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-xs transition-colors">提交并核对答案</button>
+        </div>
+        <div id="quiz-hint-box" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200/70 ds-caption text-amber-900"></div>
+        <div id="quiz-reveal-panel" class="hidden space-y-4">
+          <div id="quiz-compare-box" class="p-4 rounded-xl border space-y-2.5"></div>
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200/70 space-y-1">
+            <div class="ds-caption font-bold text-teal-900 flex items-center gap-1.5">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-teal-700"></i>
+              政策依据与记忆点
+            </div>
+            <p id="quiz-explanation" class="ds-caption text-teal-900/90 leading-relaxed"></p>
+          </div>
+          <div class="pt-1">
+            <div class="ds-caption font-semibold text-slate-700 mb-2">标记你对这条政策的熟悉程度（自动更新错题本）：</div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" data-rate="weak" class="quiz-rate-btn py-2.5 px-3 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 ds-caption font-semibold transition-colors">没记住 · 入错题本</button>
+              <button type="button" data-rate="fuzzy" class="quiz-rate-btn py-2.5 px-3 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 ds-caption font-semibold transition-colors">有点模糊 · 待复习</button>
+              <button type="button" data-rate="mastered" class="quiz-rate-btn py-2.5 px-3 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 ds-caption font-semibold transition-colors">已牢记 · 下一题</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <span id="quiz-docno-footer" class="ds-caption text-slate-400"></span>
+        <button type="button" id="quiz-next-btn" class="hidden px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white ds-caption font-semibold transition-colors">下一题 →</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="border-t border-slate-200/80 bg-white mt-auto">
@@ -530,6 +660,225 @@
     const STORAGE_KEY_NOTES = 'shuigehaojue_ds_notes_v3';
     const STORAGE_KEY_SAVED = 'shuigehaojue_ds_saved_v3';
     const STORAGE_KEY_GH = 'shuigehaojue_gh_cfg_v1';
+    const STORAGE_KEY_MASTERY = 'shuigehaojue_policy_mastery_v1';
+
+    const INITIAL_POLICIES = [
+      {
+        id: 'sta-2026-24',
+        docNo: '国家税务总局公告2026年第24号',
+        title: '关于发布《增值税及附加税费申报表》及有关征管事项的公告',
+        taxType: '增值税',
+        issueDate: '2026-12-01',
+        effectiveDate: '2027-01-01',
+        sourceUrl: 'https://guangdong.chinatax.gov.cn/gdsw/zjfg/2026-12/02/content_cb461070fcd84bd692b7b5d2b6f90fc0.shtml',
+        mnemonic: '【速记口诀】2027元旦启用新表，自然人除外共7表；先填业务信息表，简化定制+智能预填；出口征税货要做用途确认。',
+        keyPoints: [
+          '施行时间：自 2027年1月1日 起施行（税款所属期在 2027年1月1日 之后适用）',
+          '适用范围：境内增值税纳税人（自然人除外）',
+          '表单结构：共 7 大类表单（封面、业务信息表、主表、附表一/二/三、减免税明细表）',
+          '征管升级：依据《业务信息表》提供「简化定制」与「智能预填」服务；出口适用征税政策货物需在电子税务局做用途确认'
+        ],
+        quizzes: [
+          {
+            id: 'q-24-1',
+            template: '《国家税务总局关于发布〈增值税及附加税费申报表〉及有关征管事项的公告》（2026年第24号）自 ___ 起施行。',
+            answers: ['2027年1月1日'],
+            hint: '2026年12月1日发文，次年元旦起施行',
+            explanation: '公告第八条明确：本公告自2027年1月1日起施行，税款所属期在2027年1月1日之后的增值税及附加税费申报适用。'
+          },
+          {
+            id: 'q-24-2',
+            template: '中华人民共和国境内增值税纳税人（___ 除外），除另有规定外应当使用新版《增值税及附加税费申报表》办理申报。',
+            answers: ['自然人'],
+            hint: '个人/自然人不需要按月填报这套企业申报表',
+            explanation: '公告第一条规定：适用对象为境内增值税纳税人，但自然人除外。'
+          },
+          {
+            id: 'q-24-3',
+            template: '税务机关根据纳税人填写的《业务信息表》，提供简化定制服务和 ___ 服务，经纳税人确认后完成申报。',
+            answers: ['智能预填'],
+            hint: '四个字：系统自动把数据填好，供纳税人确认',
+            explanation: '公告第五条强调通过信息化手段提供简化定制服务和智能预填服务，减轻办税负担。'
+          }
+        ]
+      },
+      {
+        id: 'sta-2026-21-trust',
+        docNo: '财政部 税务总局公告2026年第21号',
+        title: '关于离岸信托个人所得税有关事项的公告',
+        taxType: '个人所得税',
+        issueDate: '2026-07-24',
+        effectiveDate: '2026-07-24（2026年1月1日起适用）',
+        sourceUrl: 'https://fgk.chinatax.gov.cn/zcfgk/c102416/c5251277/content.html',
+        mnemonic: '【速记口诀】装入视同财产转让，存续穿透按年缴（不论分配与否）；两类所得不互抵、损失不结转、信托管理费不抵减；被动所得超50%或持股25%即穿透；终止/弃籍/身故按股息红利缴，困难可5年分期；历史存量90日内补缴免滞纳金！',
+        keyPoints: [
+          '装入环节：居民个人将财产装入离岸信托，以装入时市场价值减原值及合理费用按「财产转让所得」计税（次年3月1日—6月30日申报），完税后财产原值调至装入时市价',
+          '存续穿透：居民个人离岸信托及所控境外实体存续期收益，无论是否实际分配均按年申报「财产转让所得」或「利息、股息、红利所得」；已完税收益实际分配时不再缴税',
+          '扣除与抵减红线：财产转让损失不得结转以后年度；两类所得不得互抵；受托人报酬、信托管理费、法律服务费、投资顾问费等均不得抵减应纳税所得额',
+          '实体与控制判定：境外实体被动所得占利润总额 50%以上（或无实质运营）即穿透；直接或间接合计持股 25%以上 构成控制（中间层超 50% 按 100% 计算）',
+          '清算/弃籍/身故：信托终止（60日内未清算完第60日视同完成）、居民转非居民、身故由非居民承继或无人承继，均按「利息、股息、红利所得」次月15日内申报（终止或身故缴税困难备案可 5年内分期均匀缴纳）',
+          '历史存量宽限期：2023—2025年装入及2026年1月1日前存续收益，自公告实施之日起 90日内 申报缴纳，不加收滞纳金'
+        ],
+        quizzes: [
+          {
+            id: 'q-trust21-1',
+            template: '居民个人将财产装入离岸信托，以装入时市场价值扣除原值和合理费用后，按 ___ 申报缴纳个人所得税；存续期间产生的收益，___ 实际分配，均以该居民个人为纳税人按年申报。',
+            answers: ['财产转让所得', '无论是否'],
+            hint: '装入看作卖财产（6字）；存续期不管分不分钱都要穿透按年缴（4字）',
+            explanation: '公告第三、四条明确：装入环节按“财产转让所得”纳税；存续期收益无论是否实际分配均穿透至居民个人按年申报，已缴税收益后续分配时不再重复缴税。'
+          },
+          {
+            id: 'q-trust21-2',
+            template: '境外实体上一纳税年度股息、利息、租金、财产转让等被动所得合计占利润总额 ___ 以上即落入穿透范围；直接或间接合计持有境外实体 ___ 以上权益构成控制（中间层超50%按100%计算）。',
+            answers: ['50%', '25%'],
+            hint: '被动所得看一半，持股控制看四分之一',
+            explanation: '公告第十三、十四条划定两大核心量化门槛：被动所得占比50%以上判定为受控境外实体，直接或间接合计持有25%以上股权/表决权/收益权构成控制。'
+          },
+          {
+            id: 'q-trust21-3',
+            template: '居民个人离岸信托设立及存续过程中发生的受托人报酬、信托管理费、法律服务费等费用 ___ 抵减应纳税所得额；2023—2025年历史装入及2026年1月1日前存续收益，在公告实施之日起 ___ 日内补缴不加收滞纳金。',
+            answers: ['不得', '90'],
+            hint: '信托日常运维费用能不能扣（2字）？存量宽限期是三个月对应天数',
+            explanation: '公告第四条明确信托管理费、受托人报酬、法律及投顾费等不得抵减应纳税所得额；第十七条给予历史存量90日补缴宽限期且免收滞纳金。'
+          }
+        ]
+      },
+      {
+        id: 'sta-2026-15-trust',
+        docNo: '国家税务总局公告2026年第15号',
+        title: '关于离岸信托个人所得税有关征管事项的公告',
+        taxType: '个人所得税',
+        issueDate: '2026-07-24',
+        effectiveDate: '2026-07-24',
+        sourceUrl: 'https://anhui.chinatax.gov.cn/art/2026/7/27/art_7457_65486.html',
+        mnemonic: '【速记口诀】管辖先看境内主要经营企业注册地，无则看财产地或常住地；居民年报填B表、非居民装入次月15日填A表；首次申报交4类资料，存量补报设立年+2025年报；分期备案须在申报期结束前，外文必附中文译件。',
+        keyPoints: [
+          '主管税务机关：优先以装入财产相关的 境内主要生产经营企业登记注册地 税务机关管辖；无境内相关企业的，以 境内财产所在地或经常居住地 税务机关管辖',
+          '申报表与期限：居民装入及存续期收益在次年 3月1日至6月30日 填报《个税年度自行纳税申报表（B表）》+ 纳税明细表 + 年度报告表；非居民装入在 次月15日内 填报 A表 + 两张附表',
+          '首次申报与存量补报：首次须附报信托协议、财产明细清单、组织架构等4类资料；公告发布前已装入的，首次申报须补报 信托设立年度 及 2025年度 《年度报告表》和历年财报',
+          '清算与分期备案：终止、转非居民、身故均在 次月15日内 报送清算申报表与报告表；终止或身故需 5年内分期均匀缴税 的，须在 纳税申报期结束前 填报《分期缴税备案表》（逾期不予受理）',
+          '受益人申报与资料要求：非居民装入、居民受益人取得分配的，次年 3月1日至6月30日 填报B表+纳税明细表；外文资料须同时提供 中文翻译件'
+        ],
+        quizzes: [
+          {
+            id: 'q-trust15-1',
+            template: '居民个人装入离岸信托及存续期年度申报应填报《个人所得税年度自行纳税申报表》（___ 表）；非居民个人装入离岸信托应在次月 ___ 日内填报A表申报。',
+            answers: ['B', '15'],
+            hint: '居民年度境外/离岸用B表，非居民次月十五日内',
+            explanation: '公告第二、四条明确：居民个人填报《个人所得税年度自行纳税申报表》（B表），非居民个人应在财产装入次月15日内填报（A表）及两张离岸信托附表。'
+          },
+          {
+            id: 'q-trust15-2',
+            template: '离岸信托终止或居民个人死亡后缴税确有困难的，应在 ___ 结束前向主管税务机关填报《离岸信托个人所得税分期缴税备案表》，备案后可在 ___ 年内分期均匀缴纳税款。',
+            answers: ['纳税申报期', '5'],
+            hint: '必须在申报期截止前备案（逾期不受理），分期最长五年',
+            explanation: '公告第八条规定：须在纳税申报期结束前备案方可在5年内分期均匀缴纳税款，逾期备案或者不符合条件的税务机关不予受理。'
+          },
+          {
+            id: 'q-trust15-3',
+            template: '公告发布前已将财产装入离岸信托的，首次申报须向主管税务机关补报信托设立年度及 ___ 年度《离岸信托个人所得税年度报告表》；提供外文资料的，应当同时提供 ___。',
+            answers: ['2025', '中文翻译件'],
+            hint: '补报去年（2025年）年报；外文材料必须附带中文译本',
+            explanation: '公告第十三、十五条明确：存量离岸信托首次申报须补报设立年度、2025年度报告表及历年财务报表；外文资料须同步提供中文翻译件。'
+          }
+        ]
+      },
+      {
+        id: 'sta-2026-12',
+        docNo: '国家税务总局公告2026年第12号',
+        title: '关于个人所得税有关征管事项的公告',
+        taxType: '个人所得税',
+        issueDate: '2026-05-29',
+        effectiveDate: '2026-07-01',
+        sourceUrl: 'https://guangdong.chinatax.gov.cn/gdsw/zjfg/2026-06/26/content_9d71882722624e00a7dc4d0e98546bb4.shtml',
+        mnemonic: '【速记口诀】反向开票60万分界：以内0.25%减半预缴，超出仍按0.5%；换购住房退个税延至2027年底，卖后1年内同城重购可退。',
+        keyPoints: [
+          '反向开票个税优惠（2026年7月1日起）：自然人通过“三流合一反向开票”销售报废产品，年销售额（不含增值税）≤ 60万元 部分减按 0.25% 预缴经营所得个税',
+          '超额部分：超过 60万元 的部分仍按 0.5% 预缴经营所得个税',
+          '换购住房退税延续：2026年1月1日至2027年12月31日期间，出售自有住房并在出售后 1年内 在同一城市重新购房，可申请退还已缴个税'
+        ],
+        quizzes: [
+          {
+            id: 'q-12-1',
+            template: '自2026年7月1日起，“三流合一反向开票”年销售额（不含增值税）不超过 ___ 万元的部分，减按 ___ 预缴经营所得个人所得税。',
+            answers: ['60', '0.25%'],
+            hint: '额度是六十万，税率是原0.5%的一半',
+            explanation: '公告第一条：不超过60万元的部分减按0.25%预缴经营所得个税，超过60万元的部分仍按0.5%预缴。'
+          },
+          {
+            id: 'q-12-2',
+            template: '在2026年1月1日至2027年12月31日期间，纳税人出售自有住房并在现住房出售后 ___ 内，在同一城市重新购买住房的，可申请退还出售现住房已缴个税。',
+            answers: ['1年'],
+            hint: '时间窗口为一年',
+            explanation: '公告第二条衔接2026年第3号公告，延续支持居民换购住房退个税政策至2027年底，要求出售后1年内同城重购。'
+          }
+        ]
+      },
+      {
+        id: 'sta-2026-13',
+        docNo: '财政部 税务总局公告2026年第13号',
+        title: '关于增值税进项税额抵扣等有关事项的公告',
+        taxType: '增值税',
+        issueDate: '2026-01-30',
+        effectiveDate: '2026-01-01',
+        sourceUrl: 'https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247494/content.html',
+        mnemonic: '【速记口诀】公路水路3%、桥闸通行5%；重组不征税要“资产+债权+负债+员工”四件套；金融贷款结息90天内缴税、90天后实收再缴。',
+        keyPoints: [
+          '公路/水路客票计算抵扣：票面金额 ÷ (1 + 3%) × 3%；桥、闸通行费：金额 ÷ (1 + 5%) × 5%',
+          '资产重组不征增值税：须将资产与相关联的 债权、负债和员工 一并打包转让（四要素齐全），且一般纳税人转让方对应的接收方也应为一般纳税人',
+          '一项交易多税率：销售软件/机器设备同时提供安装维护，按 主要业务 适用税率',
+          '金融机构应收未收利息：结息日起 90天内 按现行规定缴税，90天后 暂不缴税、待实际收到时缴税'
+        ],
+        quizzes: [
+          {
+            id: 'q-13-1',
+            template: '一般纳税人取得列明旅客身份信息的公路、水路客票，按票面金额 ÷ (1 + ___) × 3% 计算抵扣进项；取得桥、闸通行费发票按金额 ÷ (1 + ___) × 5% 计算抵扣。',
+            answers: ['3%', '5%'],
+            hint: '客票3%，桥闸5%',
+            explanation: '公告第一条明确延续了公路/水路客票3%计算抵扣、桥闸通行费5%计算抵扣的公式。'
+          },
+          {
+            id: 'q-13-2',
+            template: '金融机构发放贷款后，自结息日起 ___ 天内发生的应收未收利息按现行规定缴纳增值税，超过该期限发生的暂不缴纳，待实际收到时缴纳。',
+            answers: ['90'],
+            hint: '三个月对应的天数',
+            explanation: '公告第四条第（四）项明确金融机构应收未收利息以结息日起90天为分界线。'
+          }
+        ]
+      },
+      {
+        id: 'sta-2026-reg',
+        docNo: '国家税务总局2026年一般纳税人登记公告',
+        title: '关于增值税一般纳税人登记管理有关事项的公告',
+        taxType: '增值税',
+        issueDate: '2026-01-01',
+        effectiveDate: '2026-01-01',
+        sourceUrl: 'https://fgk.chinatax.gov.cn/zcfgk/c100012/c5246538/content.html',
+        mnemonic: '【速记口诀】稽查调增超标10个工作日内登记，生效日一律看当期1日；逾期5个工作日强制生效；2026年起取消一般纳税人辅导期管理！',
+        keyPoints: [
+          '调整超标办理期限：因自行更正、风控核查、稽查查补等调整销售额超标的，自调整之日起 10个工作日内 办理一般纳税人登记',
+          '生效时间：超标登记的生效之日为超过规定标准的 当期1日（未超标自愿登记为办理登记的当期1日）',
+          '逾期后果：未按期办理的，自规定期限结束后 5个工作日 起按一般纳税人管理',
+          '重大取消：自 2026年1月1日 起，停止实行增值税一般纳税人 纳税辅导期管理'
+        ],
+        quizzes: [
+          {
+            id: 'q-reg-1',
+            template: '纳税人因自行更正、风控核查、稽查查补等调整销售额超标的，应自调整之日起 ___ 个工作日内办理一般纳税人登记。',
+            answers: ['10'],
+            hint: '两周的工作日天数',
+            explanation: '公告第五条第（一）项规定：因调整销售额超标的，办理期限为自调整之日起10个工作日内。'
+          },
+          {
+            id: 'q-reg-2',
+            template: '自2026年1月1日起，停止实行增值税一般纳税人 ___ 管理。',
+            answers: ['纳税辅导期'],
+            hint: '五个字：以前新办商贸等一般纳税人需要经历的过渡管理期',
+            explanation: '公告第十一条明确：自2026年1月1日起，停止实行增值税一般纳税人纳税辅导期管理，同时废止国税发〔2010〕40号。'
+          }
+        ]
+      }
+    ];
 
     const TAXONOMY = [
       {
@@ -760,7 +1109,12 @@
       bindingId: null,
       consoleTab: 'publish',
       parsedPreview: [],
-      ghConfig: { repo: 'Hongdali1010/www.taxtax.com.cn', branch: 'main', token: '' }
+      ghConfig: { repo: 'Hongdali1010/www.taxtax.com.cn', branch: 'main', token: '' },
+      appMode: 'notes',
+      policies: [...INITIAL_POLICIES],
+      policyTaxFilter: 'all',
+      masteryMap: {},
+      quizSession: null
     };
 
     async function loadState() {
@@ -769,6 +1123,8 @@
         if (g) state.ghConfig = { ...state.ghConfig, ...JSON.parse(g) };
         const s = localStorage.getItem(STORAGE_KEY_SAVED);
         state.savedIds = s ? JSON.parse(s) : [];
+        const m = localStorage.getItem(STORAGE_KEY_MASTERY);
+        if (m) state.masteryMap = JSON.parse(m);
       } catch (e) {
         state.savedIds = [];
       }
@@ -781,18 +1137,29 @@
             const el = document.getElementById('footer-sync-meta');
             if (el) el.textContent = `最近更新：${data.lastSyncedAt}（支持网页直连 GitHub 一键发布）`;
           }
-          if (remoteNotes.length > 0) {
-            state.notes = remoteNotes;
-            return;
-          }
+          if (remoteNotes.length > 0) state.notes = remoteNotes;
         }
       } catch (e) {}
-      try {
-        const n = localStorage.getItem(STORAGE_KEY_NOTES);
-        state.notes = n ? JSON.parse(n) : [...INITIAL_NOTES];
-      } catch (e) {
-        state.notes = [...INITIAL_NOTES];
+      if (!state.notes || state.notes.length === 0) {
+        try {
+          const n = localStorage.getItem(STORAGE_KEY_NOTES);
+          state.notes = n ? JSON.parse(n) : [...INITIAL_NOTES];
+        } catch (e) {
+          state.notes = [...INITIAL_NOTES];
+        }
       }
+      try {
+        const pRes = await fetch(`./policies.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (pRes.ok) {
+          const pData = await pRes.json();
+          const remotePolicies = Array.isArray(pData) ? pData : (pData.policies || []);
+          if (pData.lastFetchedAt) {
+            const el = document.getElementById('policy-sync-time');
+            if (el) el.textContent = `最近抓取：${pData.lastFetchedAt} · 国家税务总局`;
+          }
+          if (remotePolicies.length > 0) state.policies = remotePolicies;
+        }
+      } catch (e) {}
     }
 
     function saveGhConfig() {
@@ -829,9 +1196,12 @@
         'Accept': 'application/vnd.github+json',
         'Content-Type': 'application/json'
       };
-      try {
+      const attemptPut = async () => {
         let sha = undefined;
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch || 'main')}`, { headers });
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch || 'main')}&_t=${Date.now()}`, {
+          headers: { 'Authorization': headers.Authorization, 'Accept': headers.Accept },
+          cache: 'no-store'
+        });
         if (getRes.ok) {
           const existing = await getRes.json();
           sha = existing.sha;
@@ -844,8 +1214,16 @@
           branch: branch || 'main'
         };
         if (sha) body.sha = sha;
-
         const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+        return { putRes, nowStr };
+      };
+
+      try {
+        let { putRes, nowStr } = await attemptPut();
+        if (putRes.status === 409) {
+          await new Promise(r => setTimeout(r, 450));
+          ({ putRes, nowStr } = await attemptPut());
+        }
         if (!putRes.ok) {
           const err = await putRes.json().catch(() => ({}));
           return { ok: false, error: err.message || `HTTP ${putRes.status}` };
@@ -1184,6 +1562,233 @@
       `).join('');
     }
 
+    // ==================== POLICY MEMORY & FILL-IN-THE-BLANK QUIZ ENGINE ====================
+    function saveMastery() {
+      try { localStorage.setItem(STORAGE_KEY_MASTERY, JSON.stringify(state.masteryMap)); } catch (e) {}
+    }
+
+    function switchAppMode(mode) {
+      state.appMode = mode;
+      document.getElementById('mode-notes-shell').classList.toggle('hidden', mode !== 'notes');
+      document.getElementById('mode-policies-shell').classList.toggle('hidden', mode !== 'policies');
+      document.querySelectorAll('.app-mode-btn').forEach(btn => {
+        const active = btn.dataset.appMode === mode;
+        btn.className = active
+          ? 'app-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-2xs transition-all flex items-center gap-1.5'
+          : 'app-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
+      });
+      if (mode === 'policies') renderPoliciesView();
+      else renderAll();
+      if (window.lucide) lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getAllQuizItems() {
+      const items = [];
+      state.policies.forEach(p => {
+        (p.quizzes || []).forEach(q => items.push({ policy: p, quiz: q }));
+      });
+      return items;
+    }
+
+    function renderPoliciesView() {
+      const allQ = getAllQuizItems();
+      const masteredCount = allQ.filter(x => state.masteryMap[x.quiz.id] === 'mastered').length;
+      const weakItems = allQ.filter(x => state.masteryMap[x.quiz.id] === 'weak' || state.masteryMap[x.quiz.id] === 'fuzzy');
+      const pct = allQ.length ? Math.round((masteredCount / allQ.length) * 100) : 0;
+
+      document.getElementById('nav-policy-badge').textContent = state.policies.length;
+      document.getElementById('stat-policy-total').textContent = state.policies.length;
+      document.getElementById('stat-quiz-total').textContent = allQ.length;
+      document.getElementById('stat-mastered-count').textContent = masteredCount;
+      document.getElementById('stat-mastered-pct').textContent = `(${pct}%)`;
+      document.getElementById('stat-weak-count').textContent = weakItems.length;
+      document.getElementById('weak-quiz-count').textContent = weakItems.length;
+
+      const taxTypes = ['all', ...Array.from(new Set(state.policies.map(p => p.taxType)))];
+      const filterWrap = document.getElementById('policy-tax-filters');
+      filterWrap.innerHTML = taxTypes.map(t => {
+        const active = state.policyTaxFilter === t;
+        const label = t === 'all' ? '全部新政' : t;
+        return `<button type="button" data-p-filter="${escapeHtml(t)}" class="policy-filter-btn shrink-0 px-3.5 py-1.5 rounded-xl ds-caption font-semibold transition-colors ${
+          active ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300'
+        }">${escapeHtml(label)}</button>`;
+      }).join('');
+
+      const list = state.policies.filter(p => state.policyTaxFilter === 'all' || p.taxType === state.policyTaxFilter);
+      const wrap = document.getElementById('policies-list');
+      wrap.innerHTML = list.map(p => {
+        const pQuizzes = p.quizzes || [];
+        const pMastered = pQuizzes.filter(q => state.masteryMap[q.id] === 'mastered').length;
+        const allDone = pQuizzes.length > 0 && pMastered === pQuizzes.length;
+
+        return `
+          <article class="ds-card p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md ds-caption font-semibold bg-teal-50 text-teal-800 border border-teal-200/80">${escapeHtml(p.taxType)}</span>
+                  <span class="ds-caption font-medium text-slate-500">${escapeHtml(p.docNo)}</span>
+                  <span class="ds-caption text-slate-400">· 施行：${escapeHtml(p.effectiveDate)}</span>
+                </div>
+                <h2 class="ds-card-title text-slate-900 text-lg">${escapeHtml(p.title)}</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-full ds-caption font-semibold ${allDone ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+                掌握进度 ${pMastered}/${pQuizzes.length}
+              </span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-teal-50/80 border border-teal-200/80 text-sm text-teal-950 font-medium leading-relaxed">
+              ${escapeHtml(p.mnemonic)}
+            </div>
+
+            <ul class="space-y-2">
+              ${(p.keyPoints || []).map((pt, idx) => `
+                <li class="flex items-start gap-2.5 ds-body">
+                  <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                  <span>${escapeHtml(pt)}</span>
+                </li>
+              `).join('')}
+            </ul>
+
+            <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <a href="${escapeHtml(p.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 ds-caption font-medium text-slate-500 hover:text-teal-700 transition-colors">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                查看国家税务总局原文
+              </a>
+              <button type="button" data-quiz-policy="${escapeHtml(p.id)}" class="start-policy-quiz-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white ds-caption font-semibold transition-colors">
+                <i data-lucide="pen-line" class="w-3.5 h-3.5 text-teal-400"></i>
+                开始本篇填空自测 (${pQuizzes.length} 题)
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openQuizSession(items, modeLabel) {
+      if (!items || items.length === 0) {
+        showToast('当前没有待测题目');
+        return;
+      }
+      state.quizSession = { items, index: 0, revealed: false, modeLabel };
+      document.getElementById('quiz-modal').classList.remove('hidden');
+      renderCurrentQuizQuestion();
+    }
+
+    function closeQuizModal() {
+      document.getElementById('quiz-modal').classList.add('hidden');
+      state.quizSession = null;
+      if (state.appMode === 'policies') renderPoliciesView();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function normalizeAns(s) {
+      return String(s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/[％]/g, '%').replace(/[，,]/g, '');
+    }
+
+    function renderCurrentQuizQuestion() {
+      const sess = state.quizSession;
+      if (!sess) return;
+      const { policy, quiz } = sess.items[sess.index];
+      sess.revealed = false;
+
+      document.getElementById('quiz-mode-label').textContent = sess.modeLabel;
+      document.getElementById('quiz-progress-text').textContent = `第 ${sess.index + 1} / ${sess.items.length} 题`;
+      document.getElementById('quiz-progress-bar').style.width = `${Math.round(((sess.index + 1) / sess.items.length) * 100)}%`;
+      document.getElementById('quiz-policy-title').textContent = policy.title;
+      document.getElementById('quiz-docno-footer').textContent = policy.docNo;
+
+      const parts = quiz.template.split('___');
+      let qHtml = '';
+      parts.forEach((part, idx) => {
+        qHtml += escapeHtml(part);
+        if (idx < parts.length - 1) {
+          qHtml += `<input type="text" data-blank-idx="${idx}" placeholder="输入答案" class="quiz-blank-input inline-block mx-1.5 px-3 py-1 w-32 sm:w-36 rounded-lg border-2 border-teal-500/60 bg-white text-center text-sm font-semibold text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none" />`;
+        }
+      });
+      document.getElementById('quiz-question-box').innerHTML = qHtml;
+
+      document.getElementById('quiz-submit-row').classList.remove('hidden');
+      document.getElementById('quiz-hint-box').classList.add('hidden');
+      document.getElementById('quiz-hint-box').textContent = `记忆提示：${quiz.hint || '回想该政策的核心数字或关键词'}`;
+      document.getElementById('quiz-reveal-panel').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const firstInput = document.querySelector('.quiz-blank-input');
+      if (firstInput) setTimeout(() => firstInput.focus(), 50);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function checkCurrentQuizAnswer() {
+      const sess = state.quizSession;
+      if (!sess || sess.revealed) return;
+      const { quiz } = sess.items[sess.index];
+      const inputs = Array.from(document.querySelectorAll('.quiz-blank-input'));
+      const userAnswers = inputs.map(inp => inp.value.trim());
+
+      if (userAnswers.every(a => a === '')) {
+        showToast('请先在空格里打上你的答案，哪怕猜一个也更利于记忆');
+        if (inputs[0]) inputs[0].focus();
+        return;
+      }
+
+      sess.revealed = true;
+      inputs.forEach(inp => { inp.disabled = true; });
+
+      let allMatch = true;
+      const rowsHtml = quiz.answers.map((std, i) => {
+        const u = userAnswers[i] || '（未填）';
+        const match = normalizeAns(u) === normalizeAns(std) || (normalizeAns(std).includes(normalizeAns(u)) && normalizeAns(u).length >= 2);
+        if (!match) allMatch = false;
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-sm py-1.5 border-b border-slate-200/60 last:border-0">
+            <span class="ds-caption text-slate-500">第 ${i + 1} 空对比</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span>你的答案：<strong class="${match ? 'text-emerald-700' : 'text-rose-600'}">${escapeHtml(u)}</strong></span>
+              <span>标准答案：<strong class="text-teal-800 bg-teal-100/80 px-2 py-0.5 rounded">${escapeHtml(std)}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const compareBox = document.getElementById('quiz-compare-box');
+      compareBox.className = allMatch
+        ? 'p-4 rounded-xl border border-emerald-200 bg-emerald-50/60 space-y-1'
+        : 'p-4 rounded-xl border border-amber-200 bg-amber-50/60 space-y-1';
+      compareBox.innerHTML = `
+        <div class="text-sm font-bold ${allMatch ? 'text-emerald-800' : 'text-amber-900'} mb-1">
+          ${allMatch ? '回答精准！记忆很扎实' : '对比核对完成，重点留意下方标准答案'}
+        </div>
+        ${rowsHtml}
+      `;
+
+      document.getElementById('quiz-explanation').textContent = quiz.explanation;
+      document.getElementById('quiz-submit-row').classList.add('hidden');
+      document.getElementById('quiz-reveal-panel').classList.remove('hidden');
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = sess.index < sess.items.length - 1 ? '下一题 →' : '完成本轮自测';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function rateAndAdvanceQuiz(rating) {
+      const sess = state.quizSession;
+      if (!sess) return;
+      const { quiz } = sess.items[sess.index];
+      state.masteryMap[quiz.id] = rating;
+      saveMastery();
+
+      if (sess.index < sess.items.length - 1) {
+        sess.index += 1;
+        renderCurrentQuizQuestion();
+      } else {
+        showToast('本轮政策填空自测已完成，记忆进度已保存！');
+        closeQuizModal();
+      }
+    }
+
     // ==================== EVENTS ====================
     function initEvents() {
       const searchInput = document.getElementById('search-input');
@@ -1196,6 +1801,10 @@
         } else if (e.key === 'Escape') {
           closeBindModal();
           closeConsole();
+          closeQuizModal();
+        } else if (e.key === 'Enter' && state.quizSession && !state.quizSession.revealed && document.activeElement.classList.contains('quiz-blank-input')) {
+          e.preventDefault();
+          checkCurrentQuizAnswer();
         }
       });
 
@@ -1429,8 +2038,60 @@
         });
       });
 
+      // App mode switcher & Policy Quiz buttons
+      document.querySelectorAll('.app-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchAppMode(btn.dataset.appMode));
+      });
+      document.getElementById('start-all-quiz-btn').addEventListener('click', () => {
+        const items = getAllQuizItems().sort(() => Math.random() - 0.5);
+        openQuizSession(items, '全库随机填空自测');
+      });
+      document.getElementById('start-weak-quiz-btn').addEventListener('click', () => {
+        const weak = getAllQuizItems().filter(x => state.masteryMap[x.quiz.id] === 'weak' || state.masteryMap[x.quiz.id] === 'fuzzy');
+        if (weak.length === 0) {
+          showToast('目前没有错题或模糊题，棒极了！可点「随机填空自测」继续巩固');
+          return;
+        }
+        openQuizSession(weak, '错题强化复习');
+      });
+      document.getElementById('close-quiz-modal').addEventListener('click', closeQuizModal);
+      document.getElementById('quiz-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'quiz-modal') closeQuizModal();
+      });
+      document.getElementById('quiz-hint-btn').addEventListener('click', () => {
+        document.getElementById('quiz-hint-box').classList.remove('hidden');
+      });
+      document.getElementById('quiz-check-btn').addEventListener('click', checkCurrentQuizAnswer);
+      document.getElementById('quiz-next-btn').addEventListener('click', () => {
+        if (!state.quizSession) return;
+        if (state.quizSession.index < state.quizSession.items.length - 1) {
+          state.quizSession.index += 1;
+          renderCurrentQuizQuestion();
+        } else {
+          closeQuizModal();
+        }
+      });
+
       // Delegated clicks
       document.addEventListener('click', (e) => {
+        const pFilter = e.target.closest('.policy-filter-btn');
+        if (pFilter) {
+          state.policyTaxFilter = pFilter.dataset.pFilter;
+          renderPoliciesView();
+          if (window.lucide) lucide.createIcons();
+          return;
+        }
+        const startPQuiz = e.target.closest('.start-policy-quiz-btn');
+        if (startPQuiz) {
+          const p = state.policies.find(x => x.id === startPQuiz.dataset.quizPolicy);
+          if (p) openQuizSession((p.quizzes || []).map(q => ({ policy: p, quiz: q })), '单篇新政填空自测');
+          return;
+        }
+        const rateBtn = e.target.closest('.quiz-rate-btn');
+        if (rateBtn) {
+          rateAndAdvanceQuiz(rateBtn.dataset.rate);
+          return;
+        }
         const l1Btn = e.target.closest('.l1-tab-btn');
         if (l1Btn) {
           state.activeL1 = l1Btn.dataset.l1;
