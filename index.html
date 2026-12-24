@@ -159,7 +159,7 @@
         </button>
         <button type="button" data-app-mode="policies" class="app-mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
           <i data-lucide="brain" class="w-3.5 h-3.5 text-teal-600"></i>
-          <span>国税新政·自测</span>
+          <span>税务新政·自测</span>
           <span id="nav-policy-badge" class="px-1.5 py-0.2 rounded-full bg-teal-100 text-teal-800 text-[10px] font-bold">6</span>
         </button>
       </nav>
@@ -292,7 +292,7 @@
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
               <span>每日 08:30 自动抓取国家税务总局 (chinatax.gov.cn) 新政</span>
             </div>
-            <h1 class="ds-display text-slate-900">国税新政速记与填空自测</h1>
+            <h1 class="ds-display text-slate-900">税务新政速记与填空自测</h1>
             <p class="mt-2 ds-body">
               把冗长公文提炼成「一句话口诀 + 核心数字红线」，通过主动回忆填空自测、对比官方标准答案与错题强化，快速记住最新财税政策。
             </p>
@@ -311,7 +311,7 @@
 
         <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-            <div class="ds-caption text-slate-500">已收录国税新政</div>
+            <div class="ds-caption text-slate-500">已收录税务新政</div>
             <div class="mt-1 text-xl font-bold text-slate-900"><span id="stat-policy-total">0</span> <span class="text-xs font-normal text-slate-400">篇</span></div>
           </div>
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
@@ -334,6 +334,45 @@
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <div id="policy-tax-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
         <span id="policy-sync-time" class="ds-caption text-slate-400">数据源：国家税务总局政策法规库</span>
+      </div>
+    </div>
+
+
+    <!-- 税务总局政策库搜索与按需生成速记自测 -->
+    <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6">
+      <div class="ds-card p-5 space-y-4 border-teal-200/80 bg-gradient-to-br from-white to-teal-50/30">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="search" class="w-4 h-4 text-teal-600"></i>
+              搜索税务总局政策库 · 选中一键生成速记与自测
+            </h2>
+            <p class="ds-caption text-slate-500 mt-0.5">搜关键词或直接粘贴 <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-700">chinatax.gov.cn</code> 官方公告链接，选中后由后台自动抓原文并用 Gemini 生成口诀、易错避坑与填空/判断题</p>
+          </div>
+          <a href="https://fgk.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer" class="ds-caption font-semibold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1">
+            打开官方政策法规库
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="policy-catalog-search" type="text" placeholder="搜索政策关键词/文号（如：离岸信托、增值税法、预缴、境外所得、CDR），或粘贴官方政策链接..." class="w-full pl-10 pr-24 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/15 outline-none" />
+          <button type="button" id="policy-catalog-clear" class="hidden absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded text-xs text-slate-400 hover:text-slate-600">清空</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="ds-caption text-slate-400 mr-1">快捷检索：</span>
+          <button type="button" data-pcat-q="离岸信托" class="pcat-chip px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-teal-400 ds-caption text-slate-600">离岸信托</button>
+          <button type="button" data-pcat-q="增值税法" class="pcat-chip px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-teal-400 ds-caption text-slate-600">增值税法</button>
+          <button type="button" data-pcat-q="预缴" class="pcat-chip px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-teal-400 ds-caption text-slate-600">预缴办法</button>
+          <button type="button" data-pcat-q="境外所得" class="pcat-chip px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-teal-400 ds-caption text-slate-600">境外所得</button>
+          <button type="button" data-pcat-q="CDR" class="pcat-chip px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-teal-400 ds-caption text-slate-600">创新企业CDR</button>
+        </div>
+
+        <div id="policy-request-banner" class="hidden p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-900 flex flex-wrap items-center justify-between gap-2"></div>
+
+        <div id="policy-catalog-results" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
       </div>
     </div>
 
@@ -1144,6 +1183,93 @@
       }
 ];
 
+    const INITIAL_POLICY_CATALOG = [
+      {
+            "title": "关于发布《增值税及附加税费申报表》及有关征管事项的公告",
+            "docNo": "国家税务总局公告2026年第24号",
+            "taxType": "增值税",
+            "issueDate": "2026-12-01",
+            "url": "https://guangdong.chinatax.gov.cn/gdsw/zjfg/2026-12/02/content_cb461070fcd84bd692b7b5d2b6f90fc0.shtml"
+      },
+      {
+            "title": "关于离岸信托个人所得税有关事项的公告",
+            "docNo": "财政部 税务总局公告2026年第21号",
+            "taxType": "个人所得税",
+            "issueDate": "2026-07-24",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5251277/content.html"
+      },
+      {
+            "title": "关于离岸信托个人所得税有关征管事项的公告",
+            "docNo": "国家税务总局公告2026年第15号",
+            "taxType": "个人所得税",
+            "issueDate": "2026-07-24",
+            "url": "https://anhui.chinatax.gov.cn/art/2026/7/27/art_7457_65486.html"
+      },
+      {
+            "title": "关于个人所得税有关征管事项的公告（反向开票与换购住房）",
+            "docNo": "国家税务总局公告2026年第12号",
+            "taxType": "个人所得税",
+            "issueDate": "2026-05-29",
+            "url": "https://guangdong.chinatax.gov.cn/gdsw/zjfg/2026-06/26/content_9d71882722624e00a7dc4d0e98546bb4.shtml"
+      },
+      {
+            "title": "关于调整增值税纳税申报有关事项的公告",
+            "docNo": "国家税务总局公告2026年第6号",
+            "taxType": "增值税",
+            "issueDate": "2026-02-01",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247507/content.html"
+      },
+      {
+            "title": "关于增值税进项税额抵扣等有关事项的公告",
+            "docNo": "财政部 税务总局公告2026年第13号",
+            "taxType": "增值税",
+            "issueDate": "2026-01-30",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247494/content.html"
+      },
+      {
+            "title": "关于发布《增值税预缴税款管理办法》的公告",
+            "docNo": "财政部 税务总局2026年公告",
+            "taxType": "增值税",
+            "issueDate": "2026-01-30",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247497/content.html"
+      },
+      {
+            "title": "关于增值税征税具体范围有关事项的公告",
+            "docNo": "财政部 税务总局公告2026年第9号",
+            "taxType": "增值税",
+            "issueDate": "2026-01-30",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247431/content.html"
+      },
+      {
+            "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+            "docNo": "财政部 税务总局2026年公告",
+            "taxType": "增值税",
+            "issueDate": "2026-01-30",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+      },
+      {
+            "title": "关于创新企业境内发行存托凭证（CDR）试点阶段有关税收政策的公告",
+            "docNo": "财政部 税务总局 中国证监会公告2026年第8号",
+            "taxType": "综合税政",
+            "issueDate": "2026-01-14",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247185/content.html"
+      },
+      {
+            "title": "关于增值税一般纳税人登记管理有关事项的公告",
+            "docNo": "国家税务总局2026年公告",
+            "taxType": "增值税",
+            "issueDate": "2026-01-01",
+            "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5246538/content.html"
+      },
+      {
+            "title": "关于境外所得有关个人所得税政策的公告",
+            "docNo": "财政部 税务总局公告2020年第3号",
+            "taxType": "个人所得税",
+            "issueDate": "2020-02-05",
+            "url": "http://ningxia.chinatax.gov.cn/art/2020/2/5/art_14172_205894.html"
+      }
+];
+
     const TAXONOMY = [
       {
         id: '企业所得税',
@@ -1376,54 +1502,28 @@
       ghConfig: { repo: 'Hongdali1010/www.taxtax.com.cn', branch: 'main', token: '' },
       appMode: 'notes',
       policies: [...INITIAL_POLICIES],
+      policyCatalog: [...INITIAL_POLICY_CATALOG],
+      policyCatalogQuery: '',
+      pendingPolicyUrl: '',
       policyTaxFilter: 'all',
       masteryMap: {},
       quizSession: null
     };
 
-    async function loadState() {
+    function loadState() {
       try {
-        const g = localStorage.getItem(STORAGE_KEY_GH);
-        if (g) state.ghConfig = { ...state.ghConfig, ...JSON.parse(g) };
+        const n = localStorage.getItem(STORAGE_KEY_NOTES);
+        state.notes = n ? JSON.parse(n) : [...INITIAL_NOTES];
         const s = localStorage.getItem(STORAGE_KEY_SAVED);
         state.savedIds = s ? JSON.parse(s) : [];
+        const g = localStorage.getItem(STORAGE_KEY_GH);
+        if (g) state.ghConfig = { ...state.ghConfig, ...JSON.parse(g) };
         const m = localStorage.getItem(STORAGE_KEY_MASTERY);
         if (m) state.masteryMap = JSON.parse(m);
       } catch (e) {
+        state.notes = [...INITIAL_NOTES];
         state.savedIds = [];
       }
-      try {
-        const res = await fetch(`./notes.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          const remoteNotes = Array.isArray(data) ? data : (data.notes || []);
-          if (data.lastSyncedAt) {
-            const el = document.getElementById('footer-sync-meta');
-            if (el) el.textContent = `最近更新：${data.lastSyncedAt}（支持网页直连 GitHub 一键发布）`;
-          }
-          if (remoteNotes.length > 0) state.notes = remoteNotes;
-        }
-      } catch (e) {}
-      if (!state.notes || state.notes.length === 0) {
-        try {
-          const n = localStorage.getItem(STORAGE_KEY_NOTES);
-          state.notes = n ? JSON.parse(n) : [...INITIAL_NOTES];
-        } catch (e) {
-          state.notes = [...INITIAL_NOTES];
-        }
-      }
-      try {
-        const pRes = await fetch(`./policies.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (pRes.ok) {
-          const pData = await pRes.json();
-          const remotePolicies = Array.isArray(pData) ? pData : (pData.policies || []);
-          if (pData.lastFetchedAt) {
-            const el = document.getElementById('policy-sync-time');
-            if (el) el.textContent = `最近抓取：${pData.lastFetchedAt} · 国家税务总局`;
-          }
-          if (remotePolicies.length > 0) state.policies = remotePolicies;
-        }
-      } catch (e) {}
     }
 
     function saveGhConfig() {
@@ -1946,6 +2046,169 @@
           </article>
         `;
       }).join('');
+      renderPolicyCatalog();
+    }
+
+    function renderPolicyCatalog() {
+      const wrap = document.getElementById('policy-catalog-results');
+      if (!wrap) return;
+      const q = (state.policyCatalogQuery || '').trim();
+      const clearBtn = document.getElementById('policy-catalog-clear');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+
+      const isDirectUrl = /^https?:\/\/[^\s]*chinatax\.gov\.cn/i.test(q);
+      if (isDirectUrl) {
+        const already = state.policies.find(p => p.sourceUrl === q);
+        wrap.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-white border-2 border-teal-500/70 flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="ds-caption font-bold text-teal-800">检测到税务总局官方政策链接</div>
+              <div class="text-xs text-slate-600 truncate mt-0.5">${escapeHtml(q)}</div>
+            </div>
+            ${already
+              ? `<button type="button" data-quiz-policy="${escapeHtml(already.id)}" class="start-policy-quiz-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white ds-caption font-semibold">已入库 · 直接刷题</button>`
+              : `<button type="button" data-req-url="${escapeHtml(q)}" data-req-title="" class="request-policy-btn px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white ds-caption font-semibold">✨ 抓取并生成速记与自测</button>`
+            }
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      const items = state.policyCatalog || [];
+      const matched = q
+        ? items.filter(it => `${it.title} ${it.docNo} ${it.taxType}`.toLowerCase().includes(q.toLowerCase()))
+        : items.slice(0, 6);
+
+      if (matched.length === 0) {
+        const searchFallback = `https://www.baidu.com/s?wd=${encodeURIComponent('site:fgk.chinatax.gov.cn ' + q)}`;
+        wrap.innerHTML = `
+          <div class="p-4 rounded-xl bg-white border border-dashed border-slate-300 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-slate-600">本地官方目录暂未收录「<strong class="text-slate-900">${escapeHtml(q)}</strong>」，你可以直接去税务总局政策库找到链接后粘贴到上方输入框一键出题。</div>
+            <a href="${searchFallback}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white ds-caption font-semibold">去税务总局库检索「${escapeHtml(q)}」↗</a>
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = matched.map(it => {
+        const existing = state.policies.find(p => p.sourceUrl === it.url || p.title === it.title);
+        const pending = state.pendingPolicyUrl === it.url;
+        return `
+          <div class="p-3 rounded-xl bg-white border border-slate-200/80 hover:border-teal-300 transition-colors flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">${escapeHtml(it.taxType || '综合税政')}</span>
+                <span class="text-[11px] text-slate-500">${escapeHtml(it.docNo || '')}</span>
+                <span class="text-[11px] text-slate-400">${escapeHtml(it.issueDate || '')}</span>
+              </div>
+              <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" class="block text-sm font-semibold text-slate-900 hover:text-teal-700 mt-1 truncate">${escapeHtml(it.title)}</a>
+            </div>
+            <div class="shrink-0 flex items-center gap-2">
+              ${existing
+                ? `<button type="button" data-quiz-policy="${escapeHtml(existing.id)}" class="start-policy-quiz-btn px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold transition-colors">已收录 · 刷题 (${(existing.quizzes || []).length})</button>`
+                : `<button type="button" data-req-url="${escapeHtml(it.url)}" data-req-title="${escapeHtml(it.title)}" ${pending ? 'disabled' : ''} class="request-policy-btn px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-xs font-semibold transition-colors">${pending ? '后台生成中...' : '✨ 生成速记并出题'}</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function requestPolicyGeneration(url, title) {
+      const { repo, branch, token } = state.ghConfig || {};
+      if (!repo || !token) {
+        showToast('请先点右上角「配置全站发布」填入 GitHub 令牌，即可一键触发后台抓原文并由 Gemini 自动出题');
+        openConsole('publish');
+        return;
+      }
+
+      state.pendingPolicyUrl = url;
+      renderPolicyCatalog();
+      const banner = document.getElementById('policy-request-banner');
+      if (banner) {
+        banner.classList.remove('hidden');
+        banner.innerHTML = `<span>正在提交至 GitHub 后台抓取「<strong>${escapeHtml(title || url)}</strong>」并调用 Gemini 生成口诀与自测题…</span>`;
+      }
+
+      const apiUrl = `https://api.github.com/repos/${repo.trim()}/contents/policy_requests.json`;
+      const headers = {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${token.trim()}`,
+        'X-GitHub-Api-Version': '2022-11-28'
+      };
+      const reqPayload = {
+        requests: [{ url, title, requestedAt: new Date().toISOString() }]
+      };
+      const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(reqPayload, null, 2))));
+
+      const commitReq = async (attempt) => {
+        let sha;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch || 'main')}&_t=${Date.now()}`, { headers, cache: 'no-store' });
+        if (getRes.ok) {
+          const j = await getRes.json();
+          sha = j.sha;
+        }
+        const body = {
+          message: `chore: 网页按需请求生成税务政策速记与自测 (${title || url})`,
+          content: contentB64,
+          branch: branch || 'main'
+        };
+        if (sha) body.sha = sha;
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (putRes.status === 409 && attempt < 2) return commitReq(attempt + 1);
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          throw new Error(err.message || `HTTP ${putRes.status}`);
+        }
+      };
+
+      try {
+        await commitReq(0);
+        showToast('已触发后台生成！约 30-60 秒后自动刷新出现');
+        if (banner) {
+          banner.innerHTML = `<span>✅ 已提交后台任务：GitHub Actions 正在抓取「<strong>${escapeHtml(title || url)}</strong>」原文并用 Gemini 生成口诀、避坑要点与填空/判断题，约 30～60 秒自动生效。</span><button type="button" id="policy-refresh-now" class="px-2.5 py-1 rounded-lg bg-teal-700 text-white font-semibold">立即刷新检查</button>`;
+          const rf = document.getElementById('policy-refresh-now');
+          if (rf) rf.addEventListener('click', () => pollRemotePolicies(url, 1));
+        }
+        pollRemotePolicies(url, 10);
+      } catch (e) {
+        state.pendingPolicyUrl = '';
+        renderPolicyCatalog();
+        if (banner) {
+          banner.innerHTML = `<span class="text-rose-700">提交失败：${escapeHtml(e.message)}（请确认 GitHub 令牌有效且仓库已更新最新工作流文件）</span>`;
+        }
+        showToast(`提交失败：${e.message}`);
+      }
+    }
+
+    async function pollRemotePolicies(targetUrl, remaining) {
+      if (remaining <= 0) return;
+      try {
+        const res = await fetch(`./policies.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const pData = await res.json();
+          const list = Array.isArray(pData) ? pData : (pData.policies || []);
+          const found = list.find(p => p.sourceUrl === targetUrl);
+          if (found) {
+            state.policies = list;
+            state.pendingPolicyUrl = '';
+            renderPoliciesView();
+            const banner = document.getElementById('policy-request-banner');
+            if (banner) {
+              banner.innerHTML = `<span>🎉 「<strong>${escapeHtml(found.title)}</strong>」已生成完毕（共 ${(found.quizzes || []).length} 道填空与判断题）！</span><button type="button" data-quiz-policy="${escapeHtml(found.id)}" class="start-policy-quiz-btn px-3 py-1 rounded-lg bg-slate-900 text-white font-semibold">立即开始自测 →</button>`;
+            }
+            showToast(`「${found.title}」速记与自测题已就绪！`);
+            return;
+          }
+        }
+      } catch (e) {}
+      setTimeout(() => pollRemotePolicies(targetUrl, remaining - 1), 10000);
     }
 
     function openQuizSession(items, modeLabel) {
@@ -2434,8 +2697,37 @@
         }
       });
 
+      const pCatInput = document.getElementById('policy-catalog-search');
+      if (pCatInput) {
+        pCatInput.addEventListener('input', (e) => {
+          state.policyCatalogQuery = e.target.value;
+          renderPolicyCatalog();
+        });
+      }
+      const pCatClear = document.getElementById('policy-catalog-clear');
+      if (pCatClear) {
+        pCatClear.addEventListener('click', () => {
+          state.policyCatalogQuery = '';
+          if (pCatInput) pCatInput.value = '';
+          renderPolicyCatalog();
+        });
+      }
+
       // Delegated clicks
       document.addEventListener('click', (e) => {
+        const pChip = e.target.closest('.pcat-chip');
+        if (pChip) {
+          state.policyCatalogQuery = pChip.dataset.pcatQ || '';
+          const inp = document.getElementById('policy-catalog-search');
+          if (inp) inp.value = state.policyCatalogQuery;
+          renderPolicyCatalog();
+          return;
+        }
+        const reqBtn = e.target.closest('.request-policy-btn');
+        if (reqBtn) {
+          requestPolicyGeneration(reqBtn.dataset.reqUrl, reqBtn.dataset.reqTitle || '');
+          return;
+        }
         const pFilter = e.target.closest('.policy-filter-btn');
         if (pFilter) {
           state.policyTaxFilter = pFilter.dataset.pFilter;
@@ -2508,8 +2800,8 @@
       });
     }
 
-    document.addEventListener('DOMContentLoaded', async () => {
-      await loadState();
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
       initEvents();
       refreshGhUi();
       renderAll();
