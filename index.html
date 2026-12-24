@@ -355,10 +355,24 @@
           </a>
         </div>
 
-        <div class="relative">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="policy-catalog-search" type="text" placeholder="搜索政策关键词/文号（如：离岸信托、增值税法、预缴、境外所得、CDR），或粘贴官方政策链接..." class="w-full pl-10 pr-24 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/15 outline-none" />
-          <button type="button" id="policy-catalog-clear" class="hidden absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded text-xs text-slate-400 hover:text-slate-600">清空</button>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="policy-catalog-search" type="text" placeholder="输入关键词/文号（如：消费税、离岸信托、增值税法），或粘贴 fgk.chinatax.gov.cn 官方链接..." class="w-full pl-10 pr-14 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/15 outline-none" />
+            <button type="button" id="policy-catalog-clear" class="hidden absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded text-xs text-slate-400 hover:text-slate-600">清空</button>
+          </div>
+          <button type="button" id="policy-live-search-btn" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition-colors shadow-xs">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            实时搜税务总局法规库
+          </button>
+        </div>
+
+        <div class="p-3 rounded-xl bg-white/90 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <div class="flex items-center gap-1.5">
+            <i data-lucide="bookmark-plus" class="w-3.5 h-3.5 text-teal-600 shrink-0"></i>
+            <span>在税务总局官网点开任意政策后一键送回本站自动速记刷题：把右侧按钮拖到浏览器书签栏</span>
+          </div>
+          <a id="taxtax-bookmarklet" href="javascript:(function(){window.open('https://www.taxtax.com.cn/?policy_url='+encodeURIComponent(location.href)+'&policy_title='+encodeURIComponent(document.title.split(/[-_|—]/)[0].trim()),'_blank');})();" class="shrink-0 px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-grab" title="按住拖到浏览器书签栏">🥕 送回 taxtax 速记刷题</a>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
@@ -1505,6 +1519,9 @@
       policyCatalog: [...INITIAL_POLICY_CATALOG],
       policyCatalogQuery: '',
       pendingPolicyUrl: '',
+      livePolicyResults: null,
+      livePolicyLoading: false,
+      livePolicyError: '',
       policyTaxFilter: 'all',
       masteryMap: {},
       quizSession: null
@@ -2080,18 +2097,36 @@
         ? items.filter(it => `${it.title} ${it.docNo} ${it.taxType}`.toLowerCase().includes(q.toLowerCase()))
         : items.slice(0, 6);
 
-      if (matched.length === 0) {
-        const searchFallback = `https://www.baidu.com/s?wd=${encodeURIComponent('site:fgk.chinatax.gov.cn ' + q)}`;
-        wrap.innerHTML = `
-          <div class="p-4 rounded-xl bg-white border border-dashed border-slate-300 flex flex-wrap items-center justify-between gap-3">
-            <div class="text-xs text-slate-600">本地官方目录暂未收录「<strong class="text-slate-900">${escapeHtml(q)}</strong>」，你可以直接去税务总局政策库找到链接后粘贴到上方输入框一键出题。</div>
-            <a href="${searchFallback}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white ds-caption font-semibold">去税务总局库检索「${escapeHtml(q)}」↗</a>
-          </div>
-        `;
+      if (state.livePolicyLoading) {
+        wrap.innerHTML = `<div class="p-4 rounded-xl bg-white border border-teal-200 text-xs text-teal-800 font-medium">正在直连国家税务总局政策法规库（fgk.chinatax.gov.cn）实时检索「${escapeHtml(q)}」…</div>`;
         return;
       }
 
-      wrap.innerHTML = matched.map(it => {
+      const displayList = (state.livePolicyResults && state.livePolicyResults.length > 0) ? state.livePolicyResults : matched;
+
+      if (displayList.length === 0) {
+        wrap.innerHTML = `
+          <div class="p-4 rounded-xl bg-white border border-dashed border-slate-300 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-slate-600">
+              ${state.livePolicyError
+                ? `${escapeHtml(state.livePolicyError)}。你可直接打开税务总局官方政策法规库，点开目标政策后点击书签栏「🥕 送回 taxtax 速记刷题」自动返回整理出题。`
+                : `本地目录暂未命中「<strong class="text-slate-900">${escapeHtml(q)}</strong>」，点右侧按钮可直连国家税务总局政策法规库实时搜索，或直接打开官网挑好政策后一键送回本站！`}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" id="inline-live-sta-btn" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white ds-caption font-semibold">实时搜税务总局库</button>
+              <a href="https://fgk.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 ds-caption font-semibold">直达税务总局法规库 ↗</a>
+            </div>
+          </div>
+        `;
+        const inlineBtn = document.getElementById('inline-live-sta-btn');
+        if (inlineBtn) inlineBtn.addEventListener('click', () => searchOfficialStaLive(q));
+        return;
+      }
+
+      const sourceHint = (state.livePolicyResults && state.livePolicyResults.length > 0)
+        ? '<div class="ds-caption text-teal-700 font-semibold pb-1">已直连国家税务总局政策法规库（fgk.chinatax.gov.cn）返回实时结果，选中任意一篇即可自动整理速记与自测：</div>'
+        : '';
+      wrap.innerHTML = sourceHint + displayList.map(it => {
         const existing = state.policies.find(p => p.sourceUrl === it.url || p.title === it.title);
         const pending = state.pendingPolicyUrl === it.url;
         return `
@@ -2114,6 +2149,75 @@
         `;
       }).join('');
       if (window.lucide) lucide.createIcons();
+    }
+
+    async function searchOfficialStaLive(keyword) {
+      const q = (keyword || state.policyCatalogQuery || '').trim();
+      if (!q) {
+        showToast('请先输入要检索的税务政策关键词或文号（例如：消费税、离岸信托）');
+        return;
+      }
+      state.livePolicyLoading = true;
+      state.livePolicyError = '';
+      state.livePolicyResults = null;
+      renderPolicyCatalog();
+
+      const apiUrl = `https://fgk.chinatax.gov.cn/search5/search/s?siteCode=bm29000002&searchWord=${encodeURIComponent(q)}&pageNum=1&pageSize=12&orderBy=5&uc=1&left_right_index=0`;
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const rawList = (data && data.resultList) || (data && data.data && data.data.searchResultAll && data.data.searchResultAll.searchTotal) || [];
+        const listArr = Array.isArray(rawList) ? rawList : [];
+        const parsed = listArr.map(r => {
+          const cleanTitle = String(r.title || '').replace(/<[^>]+>/g, '').trim();
+          const rawUrl = String(r.url || '').replace(/^http:\/\//i, 'https://');
+          const aging = r.xxgk_aging ? ` · ${r.xxgk_aging}` : '';
+          return {
+            title: cleanTitle || '税务总局政策文件',
+            docNo: (r.subTitle || r.fileNum || '税务总局政策法规库') + aging,
+            taxType: (Array.isArray(r.channel) && r.channel[0]) ? r.channel[0] : '税务总局法规库',
+            issueDate: r.publishedTimeForDate || r.publishTime || '',
+            url: rawUrl.startsWith('http') ? rawUrl : `https://fgk.chinatax.gov.cn${rawUrl}`
+          };
+        }).filter(x => x.url && x.url.includes('chinatax.gov.cn'));
+
+        state.livePolicyLoading = false;
+        if (parsed.length > 0) {
+          state.livePolicyResults = parsed;
+        } else {
+          state.livePolicyError = `税务总局政策法规库暂未返回「${q}」的匹配记录`;
+        }
+      } catch (e) {
+        state.livePolicyLoading = false;
+        state.livePolicyError = '当前浏览器网络暂未直连上税务总局检索接口';
+      }
+      renderPolicyCatalog();
+    }
+
+    function handleIncomingPolicyUrlParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const incomingUrl = (params.get('policy_url') || '').trim();
+        const incomingTitle = (params.get('policy_title') || '').trim();
+        if (incomingUrl && /chinatax\.gov\.cn/i.test(incomingUrl)) {
+          switchAppMode('policies');
+          state.policyCatalogQuery = incomingUrl;
+          const inp = document.getElementById('policy-catalog-search');
+          if (inp) inp.value = incomingUrl;
+          renderPolicyCatalog();
+          const existing = state.policies.find(p => p.sourceUrl === incomingUrl);
+          if (existing) {
+            showToast(`「${existing.title}」已在题库中，为你直接打开自测！`);
+            openQuizSession((existing.quizzes || []).map(q => ({ policy: existing, quiz: q })), '单篇新政自测（填空+判断）');
+          } else {
+            requestPolicyGeneration(incomingUrl, incomingTitle);
+          }
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+        }
+      } catch (e) {}
     }
 
     async function requestPolicyGeneration(url, title) {
@@ -2701,13 +2805,27 @@
       if (pCatInput) {
         pCatInput.addEventListener('input', (e) => {
           state.policyCatalogQuery = e.target.value;
+          state.livePolicyResults = null;
+          state.livePolicyError = '';
           renderPolicyCatalog();
         });
+        pCatInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            searchOfficialStaLive(pCatInput.value);
+          }
+        });
+      }
+      const pLiveBtn = document.getElementById('policy-live-search-btn');
+      if (pLiveBtn) {
+        pLiveBtn.addEventListener('click', () => searchOfficialStaLive(pCatInput ? pCatInput.value : state.policyCatalogQuery));
       }
       const pCatClear = document.getElementById('policy-catalog-clear');
       if (pCatClear) {
         pCatClear.addEventListener('click', () => {
           state.policyCatalogQuery = '';
+          state.livePolicyResults = null;
+          state.livePolicyError = '';
           if (pCatInput) pCatInput.value = '';
           renderPolicyCatalog();
         });
@@ -2805,6 +2923,7 @@
       initEvents();
       refreshGhUi();
       renderAll();
+      handleIncomingPolicyUrlParam();
     });
   </script>
 </body>
